@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+REGISTER
+<form class="register">
+    <input type="text" name="email" placeholder="E-Mail" required />
+    <input type="text" name="username" placeholder="Username" required />
+    <input type="password" name="password" placeholder="Passwort" required />
+    <button type="submit">Login</button>
+</form>
+
+<a href="login.html">Ein Loggieren</a>
+
+<script>
+    const formEl = document.querySelector('.register');
+    formEl.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const formData = new FormData(formEl);
+        const data = Object.fromEntries(formData);
+
+        fetch("http://localhost:8080/register", {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                email: data.email,
+                username: data.username,
+                password: data.password
+            })
+        })
+            .then(res => {
+                if (res.ok) {
+                    alert("Erfolgreich angemeldet!");
+                } else {
+                    res.text().then(msg => {
+                        alert("Fehler beim Anmelden: " + msg);
+                    });
+                }
+            })
+            .catch(err => console.error("Fehler:", err));
+
+    });
+
+
+
+
+</script>
+</body>
+</html>
