@@ -60,8 +60,18 @@ func UserLogin(w http.ResponseWriter, r *http.Request) {
 
 	if forwardLoginToDB(data) {
 		w.WriteHeader(http.StatusCreated)
+		res := fmt.Sprintf("Login successful, logged in as %s!", data.Umail)
+		_, err := w.Write([]byte(res))
+		if err != nil {
+			return
+		}
 	} else {
-		http.Error(w, "Something went wrong with the database. Please try again later.", http.StatusBadRequest)
+		w.WriteHeader(http.StatusExpectationFailed)
+		res := fmt.Sprintf("Login failed, incorrect umail or password. If you are not registered yet, register first!")
+		_, err := w.Write([]byte(res))
+		if err != nil {
+			return
+		}
 	}
 }
 

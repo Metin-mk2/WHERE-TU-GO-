@@ -68,8 +68,18 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 
 	if forwardRegistrationToDB(data) {
 		w.WriteHeader(http.StatusCreated)
+		res := fmt.Sprintf("Registration successful, registered as %s!", data.Username)
+		_, err := w.Write([]byte(res))
+		if err != nil {
+			return
+		}
 	} else {
 		w.WriteHeader(http.StatusExpectationFailed)
+		res := fmt.Sprintf("Registration failed, user already exists!")
+		_, err := w.Write([]byte(res))
+		if err != nil {
+			return
+		}
 	}
 
 }
