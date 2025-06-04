@@ -70,7 +70,7 @@ func forwardLoginToDB(loginData LoginData) bool {
 	log.Println(fmt.Sprintf("Registering username/mail: %s , password: %s", loginData.Umail, loginData.Password))
 
 	//connection to grpc server
-	target := "localhost:8080"
+	target := "db_lord-overlord:8080"
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return false

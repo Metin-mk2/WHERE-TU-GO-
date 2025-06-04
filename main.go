@@ -22,7 +22,7 @@ func main() {
 	}
 
 	handler := cors.New(corsOptions).Handler(mux)
-	fmt.Println("Server läuft auf http://localhost:8080")
+	fmt.Println("Server läuft auf http://localhost:8085")
 	log.Println("Webseite: http://localhost:63342/api_handler/login.html")
-	log.Fatal(http.ListenAndServe(":8080", handler))
+	log.Fatal(http.ListenAndServe(":8085", handler))
 }

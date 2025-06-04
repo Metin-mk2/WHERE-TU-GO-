@@ -69,8 +69,9 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 	if forwardRegistrationToDB(data) {
 		w.WriteHeader(http.StatusCreated)
 	} else {
-		http.Error(w, "Something went wrong with the database. Pleas try again later.", http.StatusBadRequest)
+		w.WriteHeader(http.StatusExpectationFailed)
 	}
+
 }
 
 // return true if login was successful, else false
@@ -78,9 +79,10 @@ func forwardRegistrationToDB(registerData RegisterData) bool {
 	log.Println(fmt.Sprintf("Registering username: %s , email: %s, password: %s", registerData.Username, registerData.Email, registerData.Password))
 
 	//connection to grpc server
-	target := "localhost:8080"
+	target := "db_lord-overlord:8080"
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
+		log.Println("Fehler bei Herstellung der Connection")
 		return false
 	}
 	defer func(conn *grpc.ClientConn) {
@@ -91,18 +93,21 @@ func forwardRegistrationToDB(registerData RegisterData) bool {
 	}(conn)
 
 	client := userpb.NewUserServiceClient(conn)
+	log.Println("Built up client connection")
 
 	req := &userpb.RegisterRequest{
 		Username: registerData.Username,
 		Email:    registerData.Email,
 		Password: registerData.Password,
 	}
+	log.Println(fmt.Sprintf("Registering username: %s , email: %s, password: %s", req.Username, req.Email, req.Password))
 
 	//rpc with context and timeout
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	res, err := client.Register(ctx, req)
 	if err != nil {
+		log.Println("Error from server", err)
 		return false
 	}
 	log.Printf("Registrierung erfolgreich, Serverantwort: %v", res)

@@ -1,0 +1,15 @@
+services:
+  handler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: handler
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    networks:
+      - db_lord-kingdom
+
+networks:
+  db_lord-kingdom:
+    external: true
