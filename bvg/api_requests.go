@@ -134,13 +134,13 @@ func getStationIdByName(station string) string {
 
 	resp, err := http.Get(query)
 	if err != nil {
-		log.Fatalln("Fehler beim HTTP-Request:", err)
+		log.Fatalln("error with http request:", err)
 	}
 	defer resp.Body.Close()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		log.Fatalln("Fehler beim Lesen der Antwort:", err)
+		log.Fatalln("error with reading the response:", err)
 	}
 
 	println(string(body))

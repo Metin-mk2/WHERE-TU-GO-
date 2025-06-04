@@ -58,7 +58,7 @@ func isWeatherGood(time string) (bool, error) {
 	}
 
 	if index == -1 {
-		fmt.Println("Zeit nicht gefunden")
+		fmt.Println("time not found")
 		return false, nil
 	}
 

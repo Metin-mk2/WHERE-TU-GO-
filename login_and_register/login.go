@@ -28,7 +28,7 @@ func UserLogin(w http.ResponseWriter, r *http.Request) {
 
 	//Only allow POST requests
 	if r.Method != http.MethodPost {
-		http.Error(w, "Nur POST erlaubt", http.StatusMethodNotAllowed)
+		http.Error(w, "only POST allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -36,8 +36,8 @@ func UserLogin(w http.ResponseWriter, r *http.Request) {
 	var data LoginData
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
-		log.Println("Fehler beim Dekodieren:", err)
-		http.Error(w, "Fehler beim Parsen", http.StatusBadRequest)
+		log.Println("error decoding:", err)
+		http.Error(w, "error parsing", http.StatusBadRequest)
 		return
 	}
 
@@ -56,28 +56,24 @@ func UserLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Empfangen: Umail=%s, Passwort=%s\n", data.Umail, data.Password)
-
 	if forwardLoginToDB(data) {
-		w.WriteHeader(http.StatusCreated)
-		res := fmt.Sprintf("Login successful, logged in as %s!", data.Umail)
-		_, err := w.Write([]byte(res))
+		w.WriteHeader(http.StatusOK)
+		err := json.NewEncoder(w).Encode("Login successful")
 		if err != nil {
-			return
+			http.Error(w, err.Error(), http.StatusNotFound)
 		}
 	} else {
 		w.WriteHeader(http.StatusExpectationFailed)
-		res := fmt.Sprintf("Login failed, incorrect umail or password. If you are not registered yet, register first!")
-		_, err := w.Write([]byte(res))
+		err := json.NewEncoder(w).Encode("wrong umail or password")
 		if err != nil {
-			return
+			http.Error(w, err.Error(), http.StatusNotFound)
 		}
 	}
 }
 
 // return true if login was successful, else false
 func forwardLoginToDB(loginData LoginData) bool {
-	log.Println(fmt.Sprintf("Registering username/mail: %s , password: %s", loginData.Umail, loginData.Password))
+	log.Println(fmt.Sprintf("Registering username/mail: %s", loginData.Umail))
 
 	//connection to grpc server
 	target := "db_lord-overlord:8080"
@@ -88,7 +84,7 @@ func forwardLoginToDB(loginData LoginData) bool {
 	defer func(conn *grpc.ClientConn) {
 		err := conn.Close()
 		if err != nil {
-			log.Println("Fehler beim Schließen der Verbindung:", err)
+			log.Println("error closing the connection:", err)
 		}
 	}(conn)
 
@@ -123,6 +119,6 @@ func forwardLoginToDB(loginData LoginData) bool {
 		return false
 	}
 
-	log.Printf("LogIn erfolgreich, Serverantwort: %v", res)
+	log.Printf("LogIn successful, server response: %v", res)
 	return true
 }

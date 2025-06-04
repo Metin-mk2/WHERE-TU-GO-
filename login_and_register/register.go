@@ -28,7 +28,7 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 
 	//Only allow POST requests
 	if r.Method != http.MethodPost {
-		http.Error(w, "Nur POST erlaubt", http.StatusMethodNotAllowed)
+		http.Error(w, "only POST allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -36,8 +36,8 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 	var data RegisterData
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
-		log.Println("Fehler beim Dekodieren:", err)
-		http.Error(w, "Fehler beim Parsen", http.StatusBadRequest)
+		log.Println("error decoding:", err)
+		http.Error(w, "error parsing", http.StatusBadRequest)
 		return
 	}
 
@@ -64,21 +64,19 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Empfangen: Email=%s, Username=%s, Passwort=%s\n", data.Email, data.Username, data.Password)
+	log.Printf("got: Username=%s\n", data.Username)
 
 	if forwardRegistrationToDB(data) {
 		w.WriteHeader(http.StatusCreated)
-		res := fmt.Sprintf("Registration successful, registered as %s!", data.Username)
-		_, err := w.Write([]byte(res))
+		err := json.NewEncoder(w).Encode("Registration successful")
 		if err != nil {
-			return
+			http.Error(w, err.Error(), http.StatusNotFound)
 		}
 	} else {
 		w.WriteHeader(http.StatusExpectationFailed)
-		res := fmt.Sprintf("Registration failed, user already exists!")
-		_, err := w.Write([]byte(res))
+		err := json.NewEncoder(w).Encode("user already exists")
 		if err != nil {
-			return
+			http.Error(w, err.Error(), http.StatusNotFound)
 		}
 	}
 
@@ -86,19 +84,19 @@ func UserRegister(w http.ResponseWriter, r *http.Request) {
 
 // return true if login was successful, else false
 func forwardRegistrationToDB(registerData RegisterData) bool {
-	log.Println(fmt.Sprintf("Registering username: %s , email: %s, password: %s", registerData.Username, registerData.Email, registerData.Password))
+	log.Println(fmt.Sprintf("Registering username: %s , email: %s", registerData.Username, registerData.Email))
 
 	//connection to grpc server
 	target := "db_lord-overlord:8080"
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		log.Println("Fehler bei Herstellung der Connection")
+		log.Println("error closing the connection")
 		return false
 	}
 	defer func(conn *grpc.ClientConn) {
 		err := conn.Close()
 		if err != nil {
-			log.Println("Fehler beim Schließen der Verbindung:", err)
+			log.Println("error closing the connection:", err)
 		}
 	}(conn)
 
@@ -110,7 +108,7 @@ func forwardRegistrationToDB(registerData RegisterData) bool {
 		Email:    registerData.Email,
 		Password: registerData.Password,
 	}
-	log.Println(fmt.Sprintf("Registering username: %s , email: %s, password: %s", req.Username, req.Email, req.Password))
+	log.Println(fmt.Sprintf("Registering username: %s , email: %s", req.Username, req.Email))
 
 	//rpc with context and timeout
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -120,7 +118,7 @@ func forwardRegistrationToDB(registerData RegisterData) bool {
 		log.Println("Error from server", err)
 		return false
 	}
-	log.Printf("Registrierung erfolgreich, Serverantwort: %v", res)
+	log.Printf("registration successful, server response: %v", res)
 
 	return true
 }
