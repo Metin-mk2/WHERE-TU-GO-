@@ -6,6 +6,7 @@ toolchain go1.23.4
 
 require (
 	github.com/AfterShip/email-verifier v1.4.1
+	github.com/joho/godotenv v1.5.1
 	github.com/rs/cors v1.11.1
 	golang.org/x/net v0.40.0
 	google.golang.org/grpc v1.72.2
