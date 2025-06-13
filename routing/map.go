@@ -1,6 +1,7 @@
 package routing
 
 import (
+	api "api_handler/bvg"
 	routingpb "api_handler/proto/routing/github.com/PP3S-SS25/api_handler/proto/routing"
 	"context"
 	"encoding/json"
@@ -9,6 +10,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -33,9 +35,11 @@ type RoutingPoint struct {
 }
 
 type RoutingRequest struct {
-	Start     RoutingPoint          `json:"start"`
-	End       RoutingPoint          `json:"end"`
-	Timestamp timestamppb.Timestamp `json:"timestamp"`
+	Start       RoutingPoint          `json:"start"`
+	End         RoutingPoint          `json:"end"`
+	Timestamp   timestamppb.Timestamp `json:"timestamp"`
+	BvgJourneys string                `json:"bvgJourneys"`
+	GoodWeather bool                  `json:"goodWeather"`
 }
 
 func Mapping(w http.ResponseWriter, r *http.Request) {
@@ -64,8 +68,10 @@ func Mapping(w http.ResponseWriter, r *http.Request) {
 
 	//log.Println("Builing received:", data[0].Short)
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
+
+	//TODO forward to
 	forwardRoutingToDB(&data)
-	//TODO bool auswerten
+
 }
 
 func forwardRoutingToDB(data *RoutingRequest) bool {
@@ -90,9 +96,11 @@ func forwardRoutingToDB(data *RoutingRequest) bool {
 	client := routingpb.NewRoutingServiceClient(conn)
 
 	req := &routingpb.RoutingRequest{
-		Start:     parseStringToBuilding(data.Start.Short),
-		End:       parseStringToBuilding(data.End.Short),
-		Timestamp: &data.Timestamp,
+		Start:       parseStringToBuilding(data.Start.Short),
+		End:         parseStringToBuilding(data.End.Short),
+		Timestamp:   &data.Timestamp,
+		BvgJourneys: parseBvgJourneyToString(data),
+		GoodWeather: data.GoodWeather,
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -110,5 +118,27 @@ func forwardRoutingToDB(data *RoutingRequest) bool {
 func parseStringToBuilding(str string) routingpb.Building {
 	val := routingpb.Building_value[str]
 	return routingpb.Building(val)
+}
 
+func parseBvgJourneyToString(data *RoutingRequest) string {
+	//finds nearby station from start and gets the station´s id necessary for journey call
+	start := api.Location{Latitude: data.Start.Lat, Longitude: data.Start.Lon}
+	startStation := api.GetLocationNearby(start)
+	startStationId := api.GetStationIdByName(string(startStation))
+	startStationIdInt, _ := strconv.Atoi(startStationId)
+	log.Printf("start station: %s %d", string(startStation), startStationId)
+
+	//finds nearby station from end and gets the station´s id necessary for journey call
+	end := api.Location{Latitude: data.End.Lat, Longitude: data.End.Lon}
+	endStation := api.GetLocationNearby(end)
+	endStationId := api.GetStationIdByName(string(endStation))
+	endStationIdInt, _ := strconv.Atoi(endStationId)
+	log.Printf("end station: %s %d", string(endStation), endStationId)
+
+	request := api.ClientRequest{From: startStationIdInt, To: endStationIdInt, Time: data.Timestamp.String()}
+	bvgApiCall := api.BvgApiCall(request)
+
+	processedJsonToResponseStruct := api.ProcessJsonToResponseStruct(bvgApiCall)
+	log.Println(processedJsonToResponseStruct)
+	return ""
 }

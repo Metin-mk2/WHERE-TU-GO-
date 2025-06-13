@@ -416,10 +416,13 @@ func (x *Route) GetDuration() float64 {
 }
 
 type RoutingRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Start         Building               `protobuf:"varint,1,opt,name=start,proto3,enum=de.where_to_go.grpc.Building" json:"start,omitempty"`
-	End           Building               `protobuf:"varint,2,opt,name=end,proto3,enum=de.where_to_go.grpc.Building" json:"end,omitempty"`
-	Timestamp     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Start     Building               `protobuf:"varint,1,opt,name=start,proto3,enum=de.where_to_go.grpc.Building" json:"start,omitempty"`
+	End       Building               `protobuf:"varint,2,opt,name=end,proto3,enum=de.where_to_go.grpc.Building" json:"end,omitempty"`
+	Timestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	// String in JSON format of BVG journeys from start to end (or nearby stations)
+	BvgJourneys   string `protobuf:"bytes,4,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
+	GoodWeather   bool   `protobuf:"varint,5,opt,name=goodWeather,proto3" json:"goodWeather,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -473,6 +476,20 @@ func (x *RoutingRequest) GetTimestamp() *timestamppb.Timestamp {
 		return x.Timestamp
 	}
 	return nil
+}
+
+func (x *RoutingRequest) GetBvgJourneys() string {
+	if x != nil {
+		return x.BvgJourneys
+	}
+	return ""
+}
+
+func (x *RoutingRequest) GetGoodWeather() bool {
+	if x != nil {
+		return x.GoodWeather
+	}
+	return false
 }
 
 type NFastestRoutingResponse struct {
@@ -539,11 +556,13 @@ const file_routing_routing_proto_rawDesc = "" +
 	"\x05Route\x12>\n" +
 	"\rpath_segments\x18\x01 \x03(\v2\x19.de.where_to_go.grpc.PathR\fpathSegments\x12!\n" +
 	"\ftotal_length\x18\x02 \x01(\x01R\vtotalLength\x12\x1a\n" +
-	"\bduration\x18\x03 \x01(\x01R\bduration\"\xb0\x01\n" +
+	"\bduration\x18\x03 \x01(\x01R\bduration\"\xf4\x01\n" +
 	"\x0eRoutingRequest\x123\n" +
 	"\x05start\x18\x01 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x05start\x12/\n" +
 	"\x03end\x18\x02 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x03end\x128\n" +
-	"\ttimestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\"M\n" +
+	"\ttimestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12 \n" +
+	"\vbvgJourneys\x18\x04 \x01(\tR\vbvgJourneys\x12 \n" +
+	"\vgoodWeather\x18\x05 \x01(\bR\vgoodWeather\"M\n" +
 	"\x17nFastestRoutingResponse\x122\n" +
 	"\x06routes\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x06routes*\xb7\x03\n" +
 	"\bBuilding\x12\x06\n" +

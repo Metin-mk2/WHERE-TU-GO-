@@ -22,8 +22,8 @@ type ClientResponse struct {
 
 // Location Defines Location based on latitude & longitude
 type Location struct {
-	latitude  float64
-	longitude float64
+	Latitude  float64
+	Longitude float64
 }
 
 type Station struct {
@@ -41,9 +41,9 @@ func ReceiveClientRequest(writer http.ResponseWriter, request *http.Request) {
 		http.Error(writer, err.Error(), http.StatusBadRequest)
 	}
 
-	jsonData := bvgApiCall(clientReq)
+	jsonData := BvgApiCall(clientReq)
 
-	clientResponseStructArray := processJsonToResponseStruct(jsonData)
+	clientResponseStructArray := ProcessJsonToResponseStruct(jsonData)
 
 	err2 := json.NewEncoder(writer).Encode(clientResponseStructArray)
 	if err2 != nil {
@@ -52,7 +52,7 @@ func ReceiveClientRequest(writer http.ResponseWriter, request *http.Request) {
 
 }
 
-func processJsonToResponseStruct(jsonData []byte) []ClientResponse {
+func ProcessJsonToResponseStruct(jsonData []byte) []ClientResponse {
 
 	type Leg struct {
 		PlannedDeparture string `json:"plannedDeparture"`
@@ -85,7 +85,7 @@ func processJsonToResponseStruct(jsonData []byte) []ClientResponse {
 	return clientResponses
 }
 
-func bvgApiCall(clientRequest ClientRequest) json.RawMessage {
+func BvgApiCall(clientRequest ClientRequest) json.RawMessage {
 
 	from := clientRequest.From
 	to := clientRequest.To
@@ -106,10 +106,10 @@ func bvgApiCall(clientRequest ClientRequest) json.RawMessage {
 }
 
 // Gets Location and returns JSON Object with nearest BVG Station and their distance
-func getLocationNearby(location Location) json.RawMessage {
+func GetLocationNearby(location Location) json.RawMessage {
 
-	latitude := location.latitude
-	longitude := location.longitude
+	latitude := location.Latitude
+	longitude := location.Longitude
 	query := fmt.Sprintf("https://v6.bvg.transport.rest/locations/nearby?latitude=%f&longitude=%f", latitude, longitude)
 	resp, err := http.Get(query)
 
@@ -128,7 +128,7 @@ func getLocationNearby(location Location) json.RawMessage {
 
 // TODO: Maybe filter by Location to return only one ID?
 // getStationIdByName JSON Object with all BVG Stations with similar names
-func getStationIdByName(station string) string {
+func GetStationIdByName(station string) string {
 
 	query := fmt.Sprintf("https://v6.vbb.transport.rest/locations?query=%v", station)
 
