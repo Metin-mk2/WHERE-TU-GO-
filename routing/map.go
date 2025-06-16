@@ -37,11 +37,12 @@ type RoutingPoint struct {
 }
 
 type RoutingRequest struct {
-	Start       RoutingPoint          `json:"start"`
-	End         RoutingPoint          `json:"end"`
-	Timestamp   timestamppb.Timestamp `json:"timestamp"`
-	BvgJourneys string                `json:"bvgJourneys"`
-	GoodWeather bool                  `json:"goodWeather"`
+	Start     RoutingPoint          `json:"start"`
+	End       RoutingPoint          `json:"end"`
+	Timestamp timestamppb.Timestamp `json:"timestamp"`
+	//string with following scheme: departure,arrival,departure,arrival
+	BvgJourneys string `json:"bvgJourneys"`
+	GoodWeather bool   `json:"goodWeather"`
 }
 
 func Mapping(w http.ResponseWriter, r *http.Request) {
