@@ -19,7 +19,7 @@ type WeatherData struct {
 
 // return True if weather is good
 // TODO: format time argument based on time format sent from client
-func isWeatherGood(time string) (bool, error) {
+func IsWeatherGood(time string) (bool, error) {
 	u, err := url.Parse("https://api.open-meteo.com/v1/forecast")
 	if err != nil {
 		log.Fatalln(err)

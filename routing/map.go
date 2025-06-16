@@ -3,8 +3,10 @@ package routing
 import (
 	api "api_handler/bvg"
 	routingpb "api_handler/proto/routing/github.com/PP3S-SS25/api_handler/proto/routing"
+	weather "api_handler/weather"
 	"context"
 	"encoding/json"
+	"fmt"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -100,7 +102,7 @@ func forwardRoutingToDB(data *RoutingRequest) bool {
 		End:         parseStringToBuilding(data.End.Short),
 		Timestamp:   &data.Timestamp,
 		BvgJourneys: parseBvgJourneyToString(data),
-		GoodWeather: data.GoodWeather,
+		GoodWeather: preprocessWeather(&data.Timestamp),
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -140,5 +142,20 @@ func parseBvgJourneyToString(data *RoutingRequest) string {
 
 	processedJsonToResponseStruct := api.ProcessJsonToResponseStruct(bvgApiCall)
 	log.Println(processedJsonToResponseStruct)
-	return ""
+
+	if len(processedJsonToResponseStruct) < 2 {
+		log.Println("not enough values in clientResponse array")
+		return ""
+	}
+	departure1 := processedJsonToResponseStruct[0].Departure
+	arrival1 := processedJsonToResponseStruct[0].Arrival
+	departure2 := processedJsonToResponseStruct[1].Departure
+	arrival2 := processedJsonToResponseStruct[1].Arrival
+
+	return fmt.Sprintln(departure1, arrival1, departure2, arrival2)
+}
+
+func preprocessWeather(timestamp *timestamppb.Timestamp) bool {
+	flag, _ := weather.IsWeatherGood(timestamp.String())
+	return flag
 }
