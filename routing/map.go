@@ -3,7 +3,7 @@ package routing
 import (
 	api "api_handler/bvg"
 	routingpb "api_handler/proto/routing/github.com/PP3S-SS25/api_handler/proto/routing"
-	weather "api_handler/weather"
+	"api_handler/weather"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -30,19 +30,37 @@ type BuidlingScheme []struct {
 	Short string `json:"short"`
 }
 
-type RoutingPoint struct {
+type RoutingPointBuilding struct {
 	Lon   float64 `json:"lon"`
 	Lat   float64 `json:"lat"`
 	Short string  `json:"short"`
 }
 
+type Coordinate struct {
+	Lon float64 `json:"lon"`
+	Lat float64 `json:"lat"`
+}
 type RoutingRequest struct {
-	Start     RoutingPoint          `json:"start"`
-	End       RoutingPoint          `json:"end"`
+	Start     RoutingPointBuilding  `json:"start"`
+	End       RoutingPointBuilding  `json:"end"`
 	Timestamp timestamppb.Timestamp `json:"timestamp"`
 	//string with following scheme: departure,arrival,departure,arrival
 	BvgJourneys string `json:"bvgJourneys"`
 	GoodWeather bool   `json:"goodWeather"`
+}
+
+type Path struct {
+	Id        string
+	Start     Coordinate
+	End       Coordinate
+	Length    float64
+	IsOutside bool
+}
+
+type RoutingResponse struct {
+	Paths       []Path  `json:"paths"`
+	TotalLength float64 `json:"totalLength"`
+	Duration    float64 `json:"duration"`
 }
 
 func Mapping(w http.ResponseWriter, r *http.Request) {
@@ -72,12 +90,11 @@ func Mapping(w http.ResponseWriter, r *http.Request) {
 	//log.Println("Builing received:", data[0].Short)
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
 
-	//TODO forward to
 	forwardRoutingToDB(&data)
 
 }
 
-func forwardRoutingToDB(data *RoutingRequest) bool {
+func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse {
 
 	log.Println("preparing grpc connection...")
 
@@ -86,7 +103,7 @@ func forwardRoutingToDB(data *RoutingRequest) bool {
 
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		return false
+		return &routingpb.NFastestRoutingResponse{}
 	}
 	defer func(conn *grpc.ClientConn) {
 		err := conn.Close()
@@ -111,11 +128,10 @@ func forwardRoutingToDB(data *RoutingRequest) bool {
 	res, err := client.NFastestRoutesDijkstra(ctx, req)
 	if err != nil {
 		log.Println("Error from server", err)
-		return false
+		return &routingpb.NFastestRoutingResponse{}
 	}
-
 	log.Printf("n fastest routes request successful, server response: %v", res)
-	return true
+	return res
 }
 
 func parseStringToBuilding(str string) routingpb.Building {
