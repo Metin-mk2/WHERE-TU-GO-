@@ -1,0 +1,6 @@
+protoc --proto_path=contracts/routing \
+  --go_out=proto/routing \
+  --go-grpc_out=proto/routing \
+  routing.proto
+
+  //TODO justfile

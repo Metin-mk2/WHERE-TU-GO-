@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v5.29.3
-// source: routing/routing.proto
+// source: routing.proto
 
 package routing
 
@@ -157,5 +157,5 @@ var RoutingService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "routing/routing.proto",
+	Metadata: "routing.proto",
 }

@@ -106,7 +106,11 @@ func BvgApiCall(clientRequest ClientRequest) json.RawMessage {
 }
 
 // Gets Location and returns JSON Object with nearest BVG Station and their distance
-func GetLocationNearby(location Location) json.RawMessage {
+func GetLocationNearby(location Location) string {
+
+	type ApiResponse struct {
+		Name string `json:"name"`
+	}
 
 	latitude := location.Latitude
 	longitude := location.Longitude
@@ -123,7 +127,13 @@ func GetLocationNearby(location Location) json.RawMessage {
 		log.Fatalln(err)
 	}
 
-	return body
+	var parsed ApiResponse
+	err2 := json.Unmarshal(body, &parsed)
+	if err2 != nil {
+		return ""
+	}
+
+	return parsed.Name
 }
 
 // TODO: Maybe filter by Location to return only one ID?

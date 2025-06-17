@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        v5.29.3
-// source: routing/routing.proto
+// source: routing.proto
 
 package routing
 
@@ -202,11 +202,11 @@ func (x Building) String() string {
 }
 
 func (Building) Descriptor() protoreflect.EnumDescriptor {
-	return file_routing_routing_proto_enumTypes[0].Descriptor()
+	return file_routing_proto_enumTypes[0].Descriptor()
 }
 
 func (Building) Type() protoreflect.EnumType {
-	return &file_routing_routing_proto_enumTypes[0]
+	return &file_routing_proto_enumTypes[0]
 }
 
 func (x Building) Number() protoreflect.EnumNumber {
@@ -215,7 +215,7 @@ func (x Building) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Building.Descriptor instead.
 func (Building) EnumDescriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{0}
+	return file_routing_proto_rawDescGZIP(), []int{0}
 }
 
 type Coordinate struct {
@@ -228,7 +228,7 @@ type Coordinate struct {
 
 func (x *Coordinate) Reset() {
 	*x = Coordinate{}
-	mi := &file_routing_routing_proto_msgTypes[0]
+	mi := &file_routing_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -240,7 +240,7 @@ func (x *Coordinate) String() string {
 func (*Coordinate) ProtoMessage() {}
 
 func (x *Coordinate) ProtoReflect() protoreflect.Message {
-	mi := &file_routing_routing_proto_msgTypes[0]
+	mi := &file_routing_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -253,7 +253,7 @@ func (x *Coordinate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Coordinate.ProtoReflect.Descriptor instead.
 func (*Coordinate) Descriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{0}
+	return file_routing_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Coordinate) GetLon() float64 {
@@ -270,22 +270,17 @@ func (x *Coordinate) GetLat() float64 {
 	return 0
 }
 
-// path = {street, sidewalk, walk through park, ...}
 type Path struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Start         *Coordinate            `protobuf:"bytes,2,opt,name=start,proto3" json:"start,omitempty"`
-	End           *Coordinate            `protobuf:"bytes,3,opt,name=end,proto3" json:"end,omitempty"`
-	Geometry      []*Coordinate          `protobuf:"bytes,4,rep,name=geometry,proto3" json:"geometry,omitempty"`
-	Len           float64                `protobuf:"fixed64,5,opt,name=len,proto3" json:"len,omitempty"`
-	IsOutside     bool                   `protobuf:"varint,6,opt,name=is_outside,json=isOutside,proto3" json:"is_outside,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// coordinates in json are a 2D Array, e.g. [[13.32636,52.51481],[13.32637,52.51476]]
+	Coordinate    []*Coordinate `protobuf:"bytes,4,rep,name=coordinate,proto3" json:"coordinate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Path) Reset() {
 	*x = Path{}
-	mi := &file_routing_routing_proto_msgTypes[1]
+	mi := &file_routing_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -297,7 +292,7 @@ func (x *Path) String() string {
 func (*Path) ProtoMessage() {}
 
 func (x *Path) ProtoReflect() protoreflect.Message {
-	mi := &file_routing_routing_proto_msgTypes[1]
+	mi := &file_routing_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -310,49 +305,14 @@ func (x *Path) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Path.ProtoReflect.Descriptor instead.
 func (*Path) Descriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{1}
+	return file_routing_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *Path) GetId() string {
+func (x *Path) GetCoordinate() []*Coordinate {
 	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Path) GetStart() *Coordinate {
-	if x != nil {
-		return x.Start
+		return x.Coordinate
 	}
 	return nil
-}
-
-func (x *Path) GetEnd() *Coordinate {
-	if x != nil {
-		return x.End
-	}
-	return nil
-}
-
-func (x *Path) GetGeometry() []*Coordinate {
-	if x != nil {
-		return x.Geometry
-	}
-	return nil
-}
-
-func (x *Path) GetLen() float64 {
-	if x != nil {
-		return x.Len
-	}
-	return 0
-}
-
-func (x *Path) GetIsOutside() bool {
-	if x != nil {
-		return x.IsOutside
-	}
-	return false
 }
 
 type Route struct {
@@ -366,7 +326,7 @@ type Route struct {
 
 func (x *Route) Reset() {
 	*x = Route{}
-	mi := &file_routing_routing_proto_msgTypes[2]
+	mi := &file_routing_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -378,7 +338,7 @@ func (x *Route) String() string {
 func (*Route) ProtoMessage() {}
 
 func (x *Route) ProtoReflect() protoreflect.Message {
-	mi := &file_routing_routing_proto_msgTypes[2]
+	mi := &file_routing_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -391,7 +351,7 @@ func (x *Route) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Route.ProtoReflect.Descriptor instead.
 func (*Route) Descriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{2}
+	return file_routing_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Route) GetPathSegments() []*Path {
@@ -420,16 +380,18 @@ type RoutingRequest struct {
 	Start     Building               `protobuf:"varint,1,opt,name=start,proto3,enum=de.where_to_go.grpc.Building" json:"start,omitempty"`
 	End       Building               `protobuf:"varint,2,opt,name=end,proto3,enum=de.where_to_go.grpc.Building" json:"end,omitempty"`
 	Timestamp *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	BvgStart  string                 `protobuf:"bytes,4,opt,name=bvgStart,proto3" json:"bvgStart,omitempty"`
+	BvgEnd    string                 `protobuf:"bytes,5,opt,name=bvgEnd,proto3" json:"bvgEnd,omitempty"`
 	// String in JSON format of BVG journeys from start to end (or nearby stations)
-	BvgJourneys   string `protobuf:"bytes,4,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
-	GoodWeather   bool   `protobuf:"varint,5,opt,name=goodWeather,proto3" json:"goodWeather,omitempty"`
+	BvgJourneys   string `protobuf:"bytes,6,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
+	WeatherIndex  uint32 `protobuf:"varint,7,opt,name=weatherIndex,proto3" json:"weatherIndex,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RoutingRequest) Reset() {
 	*x = RoutingRequest{}
-	mi := &file_routing_routing_proto_msgTypes[3]
+	mi := &file_routing_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -441,7 +403,7 @@ func (x *RoutingRequest) String() string {
 func (*RoutingRequest) ProtoMessage() {}
 
 func (x *RoutingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_routing_routing_proto_msgTypes[3]
+	mi := &file_routing_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -454,7 +416,7 @@ func (x *RoutingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoutingRequest.ProtoReflect.Descriptor instead.
 func (*RoutingRequest) Descriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{3}
+	return file_routing_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *RoutingRequest) GetStart() Building {
@@ -478,6 +440,20 @@ func (x *RoutingRequest) GetTimestamp() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *RoutingRequest) GetBvgStart() string {
+	if x != nil {
+		return x.BvgStart
+	}
+	return ""
+}
+
+func (x *RoutingRequest) GetBvgEnd() string {
+	if x != nil {
+		return x.BvgEnd
+	}
+	return ""
+}
+
 func (x *RoutingRequest) GetBvgJourneys() string {
 	if x != nil {
 		return x.BvgJourneys
@@ -485,11 +461,63 @@ func (x *RoutingRequest) GetBvgJourneys() string {
 	return ""
 }
 
-func (x *RoutingRequest) GetGoodWeather() bool {
+func (x *RoutingRequest) GetWeatherIndex() uint32 {
 	if x != nil {
-		return x.GoodWeather
+		return x.WeatherIndex
 	}
-	return false
+	return 0
+}
+
+type RoutingResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	PedestrianRoute      []*Route               `protobuf:"bytes,1,rep,name=pedestrianRoute,proto3" json:"pedestrianRoute,omitempty"`
+	PublicTransportRoute *Route                 `protobuf:"bytes,2,opt,name=publicTransportRoute,proto3" json:"publicTransportRoute,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *RoutingResponse) Reset() {
+	*x = RoutingResponse{}
+	mi := &file_routing_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoutingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoutingResponse) ProtoMessage() {}
+
+func (x *RoutingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_routing_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoutingResponse.ProtoReflect.Descriptor instead.
+func (*RoutingResponse) Descriptor() ([]byte, []int) {
+	return file_routing_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RoutingResponse) GetPedestrianRoute() []*Route {
+	if x != nil {
+		return x.PedestrianRoute
+	}
+	return nil
+}
+
+func (x *RoutingResponse) GetPublicTransportRoute() *Route {
+	if x != nil {
+		return x.PublicTransportRoute
+	}
+	return nil
 }
 
 type NFastestRoutingResponse struct {
@@ -501,7 +529,7 @@ type NFastestRoutingResponse struct {
 
 func (x *NFastestRoutingResponse) Reset() {
 	*x = NFastestRoutingResponse{}
-	mi := &file_routing_routing_proto_msgTypes[4]
+	mi := &file_routing_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +541,7 @@ func (x *NFastestRoutingResponse) String() string {
 func (*NFastestRoutingResponse) ProtoMessage() {}
 
 func (x *NFastestRoutingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_routing_routing_proto_msgTypes[4]
+	mi := &file_routing_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -526,7 +554,7 @@ func (x *NFastestRoutingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NFastestRoutingResponse.ProtoReflect.Descriptor instead.
 func (*NFastestRoutingResponse) Descriptor() ([]byte, []int) {
-	return file_routing_routing_proto_rawDescGZIP(), []int{4}
+	return file_routing_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *NFastestRoutingResponse) GetRoutes() []*Route {
@@ -536,33 +564,34 @@ func (x *NFastestRoutingResponse) GetRoutes() []*Route {
 	return nil
 }
 
-var File_routing_routing_proto protoreflect.FileDescriptor
+var File_routing_proto protoreflect.FileDescriptor
 
-const file_routing_routing_proto_rawDesc = "" +
+const file_routing_proto_rawDesc = "" +
 	"\n" +
-	"\x15routing/routing.proto\x12\x13de.where_to_go.grpc\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
+	"\rrouting.proto\x12\x13de.where_to_go.grpc\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
 	"\n" +
 	"Coordinate\x12\x10\n" +
 	"\x03lon\x18\x01 \x01(\x01R\x03lon\x12\x10\n" +
-	"\x03lat\x18\x02 \x01(\x01R\x03lat\"\xee\x01\n" +
-	"\x04Path\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
-	"\x05start\x18\x02 \x01(\v2\x1f.de.where_to_go.grpc.CoordinateR\x05start\x121\n" +
-	"\x03end\x18\x03 \x01(\v2\x1f.de.where_to_go.grpc.CoordinateR\x03end\x12;\n" +
-	"\bgeometry\x18\x04 \x03(\v2\x1f.de.where_to_go.grpc.CoordinateR\bgeometry\x12\x10\n" +
-	"\x03len\x18\x05 \x01(\x01R\x03len\x12\x1d\n" +
+	"\x03lat\x18\x02 \x01(\x01R\x03lat\"G\n" +
+	"\x04Path\x12?\n" +
 	"\n" +
-	"is_outside\x18\x06 \x01(\bR\tisOutside\"\x86\x01\n" +
+	"coordinate\x18\x04 \x03(\v2\x1f.de.where_to_go.grpc.CoordinateR\n" +
+	"coordinate\"\x86\x01\n" +
 	"\x05Route\x12>\n" +
 	"\rpath_segments\x18\x01 \x03(\v2\x19.de.where_to_go.grpc.PathR\fpathSegments\x12!\n" +
 	"\ftotal_length\x18\x02 \x01(\x01R\vtotalLength\x12\x1a\n" +
-	"\bduration\x18\x03 \x01(\x01R\bduration\"\xf4\x01\n" +
+	"\bduration\x18\x03 \x01(\x01R\bduration\"\xaa\x02\n" +
 	"\x0eRoutingRequest\x123\n" +
 	"\x05start\x18\x01 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x05start\x12/\n" +
 	"\x03end\x18\x02 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x03end\x128\n" +
-	"\ttimestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12 \n" +
-	"\vbvgJourneys\x18\x04 \x01(\tR\vbvgJourneys\x12 \n" +
-	"\vgoodWeather\x18\x05 \x01(\bR\vgoodWeather\"M\n" +
+	"\ttimestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12\x1a\n" +
+	"\bbvgStart\x18\x04 \x01(\tR\bbvgStart\x12\x16\n" +
+	"\x06bvgEnd\x18\x05 \x01(\tR\x06bvgEnd\x12 \n" +
+	"\vbvgJourneys\x18\x06 \x01(\tR\vbvgJourneys\x12\"\n" +
+	"\fweatherIndex\x18\a \x01(\rR\fweatherIndex\"\xa7\x01\n" +
+	"\x0fRoutingResponse\x12D\n" +
+	"\x0fpedestrianRoute\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x0fpedestrianRoute\x12N\n" +
+	"\x14publicTransportRoute\x18\x02 \x01(\v2\x1a.de.where_to_go.grpc.RouteR\x14publicTransportRoute\"M\n" +
 	"\x17nFastestRoutingResponse\x122\n" +
 	"\x06routes\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x06routes*\xb7\x03\n" +
 	"\bBuilding\x12\x06\n" +
@@ -624,41 +653,42 @@ const file_routing_routing_proto_rawDesc = "" +
 	"\x16nFastestRoutesDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a,.de.where_to_go.grpc.nFastestRoutingResponseB0Z.github.com/PP3S-SS25/api_handler/proto/routingb\x06proto3"
 
 var (
-	file_routing_routing_proto_rawDescOnce sync.Once
-	file_routing_routing_proto_rawDescData []byte
+	file_routing_proto_rawDescOnce sync.Once
+	file_routing_proto_rawDescData []byte
 )
 
-func file_routing_routing_proto_rawDescGZIP() []byte {
-	file_routing_routing_proto_rawDescOnce.Do(func() {
-		file_routing_routing_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_routing_routing_proto_rawDesc), len(file_routing_routing_proto_rawDesc)))
+func file_routing_proto_rawDescGZIP() []byte {
+	file_routing_proto_rawDescOnce.Do(func() {
+		file_routing_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_routing_proto_rawDesc), len(file_routing_proto_rawDesc)))
 	})
-	return file_routing_routing_proto_rawDescData
+	return file_routing_proto_rawDescData
 }
 
-var file_routing_routing_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_routing_routing_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_routing_routing_proto_goTypes = []any{
+var file_routing_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_routing_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_routing_proto_goTypes = []any{
 	(Building)(0),                   // 0: de.where_to_go.grpc.Building
 	(*Coordinate)(nil),              // 1: de.where_to_go.grpc.Coordinate
 	(*Path)(nil),                    // 2: de.where_to_go.grpc.Path
 	(*Route)(nil),                   // 3: de.where_to_go.grpc.Route
 	(*RoutingRequest)(nil),          // 4: de.where_to_go.grpc.RoutingRequest
-	(*NFastestRoutingResponse)(nil), // 5: de.where_to_go.grpc.nFastestRoutingResponse
-	(*timestamppb.Timestamp)(nil),   // 6: google.protobuf.Timestamp
+	(*RoutingResponse)(nil),         // 5: de.where_to_go.grpc.RoutingResponse
+	(*NFastestRoutingResponse)(nil), // 6: de.where_to_go.grpc.nFastestRoutingResponse
+	(*timestamppb.Timestamp)(nil),   // 7: google.protobuf.Timestamp
 }
-var file_routing_routing_proto_depIdxs = []int32{
-	1,  // 0: de.where_to_go.grpc.Path.start:type_name -> de.where_to_go.grpc.Coordinate
-	1,  // 1: de.where_to_go.grpc.Path.end:type_name -> de.where_to_go.grpc.Coordinate
-	1,  // 2: de.where_to_go.grpc.Path.geometry:type_name -> de.where_to_go.grpc.Coordinate
-	2,  // 3: de.where_to_go.grpc.Route.path_segments:type_name -> de.where_to_go.grpc.Path
-	0,  // 4: de.where_to_go.grpc.RoutingRequest.start:type_name -> de.where_to_go.grpc.Building
-	0,  // 5: de.where_to_go.grpc.RoutingRequest.end:type_name -> de.where_to_go.grpc.Building
-	6,  // 6: de.where_to_go.grpc.RoutingRequest.timestamp:type_name -> google.protobuf.Timestamp
+var file_routing_proto_depIdxs = []int32{
+	1,  // 0: de.where_to_go.grpc.Path.coordinate:type_name -> de.where_to_go.grpc.Coordinate
+	2,  // 1: de.where_to_go.grpc.Route.path_segments:type_name -> de.where_to_go.grpc.Path
+	0,  // 2: de.where_to_go.grpc.RoutingRequest.start:type_name -> de.where_to_go.grpc.Building
+	0,  // 3: de.where_to_go.grpc.RoutingRequest.end:type_name -> de.where_to_go.grpc.Building
+	7,  // 4: de.where_to_go.grpc.RoutingRequest.timestamp:type_name -> google.protobuf.Timestamp
+	3,  // 5: de.where_to_go.grpc.RoutingResponse.pedestrianRoute:type_name -> de.where_to_go.grpc.Route
+	3,  // 6: de.where_to_go.grpc.RoutingResponse.publicTransportRoute:type_name -> de.where_to_go.grpc.Route
 	3,  // 7: de.where_to_go.grpc.nFastestRoutingResponse.routes:type_name -> de.where_to_go.grpc.Route
 	4,  // 8: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
 	4,  // 9: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
 	3,  // 10: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:output_type -> de.where_to_go.grpc.Route
-	5,  // 11: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:output_type -> de.where_to_go.grpc.nFastestRoutingResponse
+	6,  // 11: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:output_type -> de.where_to_go.grpc.nFastestRoutingResponse
 	10, // [10:12] is the sub-list for method output_type
 	8,  // [8:10] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
@@ -666,27 +696,27 @@ var file_routing_routing_proto_depIdxs = []int32{
 	0,  // [0:8] is the sub-list for field type_name
 }
 
-func init() { file_routing_routing_proto_init() }
-func file_routing_routing_proto_init() {
-	if File_routing_routing_proto != nil {
+func init() { file_routing_proto_init() }
+func file_routing_proto_init() {
+	if File_routing_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_routing_routing_proto_rawDesc), len(file_routing_routing_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_routing_proto_rawDesc), len(file_routing_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_routing_routing_proto_goTypes,
-		DependencyIndexes: file_routing_routing_proto_depIdxs,
-		EnumInfos:         file_routing_routing_proto_enumTypes,
-		MessageInfos:      file_routing_routing_proto_msgTypes,
+		GoTypes:           file_routing_proto_goTypes,
+		DependencyIndexes: file_routing_proto_depIdxs,
+		EnumInfos:         file_routing_proto_enumTypes,
+		MessageInfos:      file_routing_proto_msgTypes,
 	}.Build()
-	File_routing_routing_proto = out.File
-	file_routing_routing_proto_goTypes = nil
-	file_routing_routing_proto_depIdxs = nil
+	File_routing_proto = out.File
+	file_routing_proto_goTypes = nil
+	file_routing_proto_depIdxs = nil
 }
