@@ -9,6 +9,7 @@ package routing
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -564,11 +565,183 @@ func (x *NFastestRoutingResponse) GetRoutes() []*Route {
 	return nil
 }
 
+type BuildingScheme struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ID            string                 `protobuf:"bytes,1,opt,name=ID,proto3" json:"ID,omitempty"`
+	Address       *Address               `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Coordinates   *Coordinate            `protobuf:"bytes,3,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
+	Short         string                 `protobuf:"bytes,4,opt,name=short,proto3" json:"short,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BuildingScheme) Reset() {
+	*x = BuildingScheme{}
+	mi := &file_routing_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BuildingScheme) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BuildingScheme) ProtoMessage() {}
+
+func (x *BuildingScheme) ProtoReflect() protoreflect.Message {
+	mi := &file_routing_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BuildingScheme.ProtoReflect.Descriptor instead.
+func (*BuildingScheme) Descriptor() ([]byte, []int) {
+	return file_routing_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *BuildingScheme) GetID() string {
+	if x != nil {
+		return x.ID
+	}
+	return ""
+}
+
+func (x *BuildingScheme) GetAddress() *Address {
+	if x != nil {
+		return x.Address
+	}
+	return nil
+}
+
+func (x *BuildingScheme) GetCoordinates() *Coordinate {
+	if x != nil {
+		return x.Coordinates
+	}
+	return nil
+}
+
+func (x *BuildingScheme) GetShort() string {
+	if x != nil {
+		return x.Short
+	}
+	return ""
+}
+
+type Address struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Street        string                 `protobuf:"bytes,1,opt,name=street,proto3" json:"street,omitempty"`
+	Number        uint32                 `protobuf:"varint,2,opt,name=number,proto3" json:"number,omitempty"`
+	Postcode      string                 `protobuf:"bytes,3,opt,name=postcode,proto3" json:"postcode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Address) Reset() {
+	*x = Address{}
+	mi := &file_routing_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Address) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Address) ProtoMessage() {}
+
+func (x *Address) ProtoReflect() protoreflect.Message {
+	mi := &file_routing_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Address.ProtoReflect.Descriptor instead.
+func (*Address) Descriptor() ([]byte, []int) {
+	return file_routing_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Address) GetStreet() string {
+	if x != nil {
+		return x.Street
+	}
+	return ""
+}
+
+func (x *Address) GetNumber() uint32 {
+	if x != nil {
+		return x.Number
+	}
+	return 0
+}
+
+func (x *Address) GetPostcode() string {
+	if x != nil {
+		return x.Postcode
+	}
+	return ""
+}
+
+type AllBuildingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Buildings     []*BuildingScheme      `protobuf:"bytes,1,rep,name=buildings,proto3" json:"buildings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllBuildingsResponse) Reset() {
+	*x = AllBuildingsResponse{}
+	mi := &file_routing_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllBuildingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllBuildingsResponse) ProtoMessage() {}
+
+func (x *AllBuildingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_routing_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllBuildingsResponse.ProtoReflect.Descriptor instead.
+func (*AllBuildingsResponse) Descriptor() ([]byte, []int) {
+	return file_routing_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AllBuildingsResponse) GetBuildings() []*BuildingScheme {
+	if x != nil {
+		return x.Buildings
+	}
+	return nil
+}
+
 var File_routing_proto protoreflect.FileDescriptor
 
 const file_routing_proto_rawDesc = "" +
 	"\n" +
-	"\rrouting.proto\x12\x13de.where_to_go.grpc\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
+	"\rrouting.proto\x12\x13de.where_to_go.grpc\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
 	"\n" +
 	"Coordinate\x12\x10\n" +
 	"\x03lon\x18\x01 \x01(\x01R\x03lon\x12\x10\n" +
@@ -593,7 +766,18 @@ const file_routing_proto_rawDesc = "" +
 	"\x0fpedestrianRoute\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x0fpedestrianRoute\x12N\n" +
 	"\x14publicTransportRoute\x18\x02 \x01(\v2\x1a.de.where_to_go.grpc.RouteR\x14publicTransportRoute\"M\n" +
 	"\x17nFastestRoutingResponse\x122\n" +
-	"\x06routes\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x06routes*\xb7\x03\n" +
+	"\x06routes\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x06routes\"\xb1\x01\n" +
+	"\x0eBuildingScheme\x12\x0e\n" +
+	"\x02ID\x18\x01 \x01(\tR\x02ID\x126\n" +
+	"\aaddress\x18\x02 \x01(\v2\x1c.de.where_to_go.grpc.AddressR\aaddress\x12A\n" +
+	"\vcoordinates\x18\x03 \x01(\v2\x1f.de.where_to_go.grpc.CoordinateR\vcoordinates\x12\x14\n" +
+	"\x05short\x18\x04 \x01(\tR\x05short\"U\n" +
+	"\aAddress\x12\x16\n" +
+	"\x06street\x18\x01 \x01(\tR\x06street\x12\x16\n" +
+	"\x06number\x18\x02 \x01(\rR\x06number\x12\x1a\n" +
+	"\bpostcode\x18\x03 \x01(\tR\bpostcode\"Y\n" +
+	"\x14allBuildingsResponse\x12A\n" +
+	"\tbuildings\x18\x01 \x03(\v2#.de.where_to_go.grpc.BuildingSchemeR\tbuildings*\xb7\x03\n" +
 	"\bBuilding\x12\x06\n" +
 	"\x02AF\x10\x00\x12\x06\n" +
 	"\x02AH\x10\x01\x12\x06\n" +
@@ -647,10 +831,11 @@ const file_routing_proto_rawDesc = "" +
 	"\x03VWS\x100\x12\x05\n" +
 	"\x01W\x101\x12\x06\n" +
 	"\x02WG\x102\x12\x05\n" +
-	"\x01Z\x1032\xd6\x01\n" +
+	"\x01Z\x1032\xac\x02\n" +
 	"\x0eRoutingService\x12W\n" +
 	"\x14FastestRouteDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a\x1a.de.where_to_go.grpc.Route\x12k\n" +
-	"\x16nFastestRoutesDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a,.de.where_to_go.grpc.nFastestRoutingResponseB0Z.github.com/PP3S-SS25/api_handler/proto/routingb\x06proto3"
+	"\x16nFastestRoutesDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a,.de.where_to_go.grpc.nFastestRoutingResponse\x12T\n" +
+	"\x0fgetAllBuildings\x12\x16.google.protobuf.Empty\x1a).de.where_to_go.grpc.allBuildingsResponseB0Z.github.com/PP3S-SS25/api_handler/proto/routingb\x06proto3"
 
 var (
 	file_routing_proto_rawDescOnce sync.Once
@@ -665,7 +850,7 @@ func file_routing_proto_rawDescGZIP() []byte {
 }
 
 var file_routing_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_routing_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_routing_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_routing_proto_goTypes = []any{
 	(Building)(0),                   // 0: de.where_to_go.grpc.Building
 	(*Coordinate)(nil),              // 1: de.where_to_go.grpc.Coordinate
@@ -674,26 +859,35 @@ var file_routing_proto_goTypes = []any{
 	(*RoutingRequest)(nil),          // 4: de.where_to_go.grpc.RoutingRequest
 	(*RoutingResponse)(nil),         // 5: de.where_to_go.grpc.RoutingResponse
 	(*NFastestRoutingResponse)(nil), // 6: de.where_to_go.grpc.nFastestRoutingResponse
-	(*timestamppb.Timestamp)(nil),   // 7: google.protobuf.Timestamp
+	(*BuildingScheme)(nil),          // 7: de.where_to_go.grpc.BuildingScheme
+	(*Address)(nil),                 // 8: de.where_to_go.grpc.Address
+	(*AllBuildingsResponse)(nil),    // 9: de.where_to_go.grpc.allBuildingsResponse
+	(*timestamppb.Timestamp)(nil),   // 10: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),           // 11: google.protobuf.Empty
 }
 var file_routing_proto_depIdxs = []int32{
 	1,  // 0: de.where_to_go.grpc.Path.coordinate:type_name -> de.where_to_go.grpc.Coordinate
 	2,  // 1: de.where_to_go.grpc.Route.path_segments:type_name -> de.where_to_go.grpc.Path
 	0,  // 2: de.where_to_go.grpc.RoutingRequest.start:type_name -> de.where_to_go.grpc.Building
 	0,  // 3: de.where_to_go.grpc.RoutingRequest.end:type_name -> de.where_to_go.grpc.Building
-	7,  // 4: de.where_to_go.grpc.RoutingRequest.timestamp:type_name -> google.protobuf.Timestamp
+	10, // 4: de.where_to_go.grpc.RoutingRequest.timestamp:type_name -> google.protobuf.Timestamp
 	3,  // 5: de.where_to_go.grpc.RoutingResponse.pedestrianRoute:type_name -> de.where_to_go.grpc.Route
 	3,  // 6: de.where_to_go.grpc.RoutingResponse.publicTransportRoute:type_name -> de.where_to_go.grpc.Route
 	3,  // 7: de.where_to_go.grpc.nFastestRoutingResponse.routes:type_name -> de.where_to_go.grpc.Route
-	4,  // 8: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
-	4,  // 9: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
-	3,  // 10: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:output_type -> de.where_to_go.grpc.Route
-	6,  // 11: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:output_type -> de.where_to_go.grpc.nFastestRoutingResponse
-	10, // [10:12] is the sub-list for method output_type
-	8,  // [8:10] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	8,  // 8: de.where_to_go.grpc.BuildingScheme.address:type_name -> de.where_to_go.grpc.Address
+	1,  // 9: de.where_to_go.grpc.BuildingScheme.coordinates:type_name -> de.where_to_go.grpc.Coordinate
+	7,  // 10: de.where_to_go.grpc.allBuildingsResponse.buildings:type_name -> de.where_to_go.grpc.BuildingScheme
+	4,  // 11: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
+	4,  // 12: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
+	11, // 13: de.where_to_go.grpc.RoutingService.getAllBuildings:input_type -> google.protobuf.Empty
+	3,  // 14: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:output_type -> de.where_to_go.grpc.Route
+	6,  // 15: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:output_type -> de.where_to_go.grpc.nFastestRoutingResponse
+	9,  // 16: de.where_to_go.grpc.RoutingService.getAllBuildings:output_type -> de.where_to_go.grpc.allBuildingsResponse
+	14, // [14:17] is the sub-list for method output_type
+	11, // [11:14] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_routing_proto_init() }
@@ -707,7 +901,7 @@ func file_routing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_routing_proto_rawDesc), len(file_routing_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   6,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

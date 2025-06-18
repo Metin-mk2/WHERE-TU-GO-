@@ -11,6 +11,7 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -21,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	RoutingService_FastestRouteDijkstra_FullMethodName   = "/de.where_to_go.grpc.RoutingService/FastestRouteDijkstra"
 	RoutingService_NFastestRoutesDijkstra_FullMethodName = "/de.where_to_go.grpc.RoutingService/nFastestRoutesDijkstra"
+	RoutingService_GetAllBuildings_FullMethodName        = "/de.where_to_go.grpc.RoutingService/getAllBuildings"
 )
 
 // RoutingServiceClient is the client API for RoutingService service.
@@ -30,6 +32,8 @@ type RoutingServiceClient interface {
 	FastestRouteDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*Route, error)
 	// rpc FastestRouteASTAR (RoutingRequest) returns (FastestRoutingResponse);
 	NFastestRoutesDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*NFastestRoutingResponse, error)
+	// rpc GetBvgRouting (BvgRoutingRequest) returns (BvgRoutingResponse);
+	GetAllBuildings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AllBuildingsResponse, error)
 }
 
 type routingServiceClient struct {
@@ -60,6 +64,16 @@ func (c *routingServiceClient) NFastestRoutesDijkstra(ctx context.Context, in *R
 	return out, nil
 }
 
+func (c *routingServiceClient) GetAllBuildings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AllBuildingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AllBuildingsResponse)
+	err := c.cc.Invoke(ctx, RoutingService_GetAllBuildings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RoutingServiceServer is the server API for RoutingService service.
 // All implementations must embed UnimplementedRoutingServiceServer
 // for forward compatibility.
@@ -67,6 +81,8 @@ type RoutingServiceServer interface {
 	FastestRouteDijkstra(context.Context, *RoutingRequest) (*Route, error)
 	// rpc FastestRouteASTAR (RoutingRequest) returns (FastestRoutingResponse);
 	NFastestRoutesDijkstra(context.Context, *RoutingRequest) (*NFastestRoutingResponse, error)
+	// rpc GetBvgRouting (BvgRoutingRequest) returns (BvgRoutingResponse);
+	GetAllBuildings(context.Context, *emptypb.Empty) (*AllBuildingsResponse, error)
 	mustEmbedUnimplementedRoutingServiceServer()
 }
 
@@ -82,6 +98,9 @@ func (UnimplementedRoutingServiceServer) FastestRouteDijkstra(context.Context, *
 }
 func (UnimplementedRoutingServiceServer) NFastestRoutesDijkstra(context.Context, *RoutingRequest) (*NFastestRoutingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method NFastestRoutesDijkstra not implemented")
+}
+func (UnimplementedRoutingServiceServer) GetAllBuildings(context.Context, *emptypb.Empty) (*AllBuildingsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAllBuildings not implemented")
 }
 func (UnimplementedRoutingServiceServer) mustEmbedUnimplementedRoutingServiceServer() {}
 func (UnimplementedRoutingServiceServer) testEmbeddedByValue()                        {}
@@ -140,6 +159,24 @@ func _RoutingService_NFastestRoutesDijkstra_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RoutingService_GetAllBuildings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RoutingServiceServer).GetAllBuildings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RoutingService_GetAllBuildings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RoutingServiceServer).GetAllBuildings(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RoutingService_ServiceDesc is the grpc.ServiceDesc for RoutingService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -154,6 +191,10 @@ var RoutingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "nFastestRoutesDijkstra",
 			Handler:    _RoutingService_NFastestRoutesDijkstra_Handler,
+		},
+		{
+			MethodName: "getAllBuildings",
+			Handler:    _RoutingService_GetAllBuildings_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

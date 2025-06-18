@@ -23,9 +23,16 @@ type Path struct {
 	Length    float64
 	IsOutside bool
 }
-
-type RoutingResponse struct {
-	Paths       []Path  `json:"paths"`
+type RoutingRequest struct {
+	Start     RoutingPointBuilding  `json:"start"`
+	End       RoutingPointBuilding  `json:"end"`
+	Timestamp timestamppb.Timestamp `json:"timestamp"`
+	//string with following scheme: departure,arrival,departure,arrival
+	BvgJourneys string `json:"bvgJourneys"`
+	GoodWeather bool   `json:"goodWeather"`
+}
+type NFastestRoutingResponse struct {
+	Paths       []Path  `json:"coordinates"`
 	TotalLength float64 `json:"totalLength"`
 	Duration    float64 `json:"duration"`
 }
@@ -143,6 +150,7 @@ func parseBvgJourneyToString(data *RoutingRequest) string {
 	return fmt.Sprintln(departure1, arrival1, departure2, arrival2)
 }
 
+// TODO change
 func preprocessWeather(timestamp *timestamppb.Timestamp) bool {
 	flag, _ := weather.IsWeatherGood(timestamp.String())
 	return flag
