@@ -30,6 +30,9 @@ type RoutingResponse struct {
 	Duration    float64 `json:"duration"`
 }
 
+var BvgStart string
+var BvgEnd string
+
 func Routing(w http.ResponseWriter, r *http.Request) {
 	//Handle CORS preflight request
 	if r.Method == http.MethodOptions {
@@ -81,13 +84,11 @@ func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse
 	client := routingpb.NewRoutingServiceClient(conn)
 
 	req := &routingpb.RoutingRequest{
-		Start:     parseStringToBuilding(data.Start.Short),
-		End:       parseStringToBuilding(data.End.Short),
-		Timestamp: &data.Timestamp,
-		//TODO implement
-		BvgStart: "start",
-		//TODO implement
-		BvgEnd:      "end",
+		Start:       parseStringToBuilding(data.Start.Short),
+		End:         parseStringToBuilding(data.End.Short),
+		Timestamp:   &data.Timestamp,
+		BvgStart:    BvgStart,
+		BvgEnd:      BvgEnd,
 		BvgJourneys: parseBvgJourneyToString(data),
 		//TODO index 1-10
 		//WeatherIndex: preprocessWeather(&data.Timestamp),
@@ -112,17 +113,17 @@ func parseStringToBuilding(str string) routingpb.Building {
 func parseBvgJourneyToString(data *RoutingRequest) string {
 	//finds nearby station from start and gets the station´s id necessary for journey call
 	start := api.Location{Latitude: data.Start.Lat, Longitude: data.Start.Lon}
-	startStation := api.GetLocationNearby(start)
-	startStationId := api.GetStationIdByName(startStation)
+	BvgStart = api.GetLocationNearby(start)
+	startStationId := api.GetStationIdByName(BvgStart)
 	startStationIdInt, _ := strconv.Atoi(startStationId)
-	log.Printf("start station: %s %d", string(startStation), startStationId)
+	log.Printf("start station: %s %s", BvgStart, startStationId)
 
 	//finds nearby station from end and gets the station´s id necessary for journey call
 	end := api.Location{Latitude: data.End.Lat, Longitude: data.End.Lon}
-	endStation := api.GetLocationNearby(end)
-	endStationId := api.GetStationIdByName(string(endStation))
+	BvgEnd = api.GetLocationNearby(end)
+	endStationId := api.GetStationIdByName(BvgEnd)
 	endStationIdInt, _ := strconv.Atoi(endStationId)
-	log.Printf("end station: %s %d", string(endStation), endStationId)
+	log.Printf("end station: %s %s", BvgEnd, endStationId)
 
 	request := api.ClientRequest{From: startStationIdInt, To: endStationIdInt, Time: data.Timestamp.String()}
 	bvgApiCall := api.BvgApiCall(request)
