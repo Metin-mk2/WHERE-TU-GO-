@@ -21,8 +21,7 @@ func main() {
 
 	mux.HandleFunc("/login", login_and_register.UserLogin)
 	mux.HandleFunc("/register", login_and_register.UserRegister)
-	mux.HandleFunc("/map", routing.Mapping)
-	mux.HandleFunc("/buildings", routing.GetLocation)
+	mux.HandleFunc("/buildings", routing.GetBuildings)
 
 	//Only allows messages to be received which fulfill certain conditions
 	corsOptions := cors.Options{

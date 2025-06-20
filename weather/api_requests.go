@@ -17,9 +17,9 @@ type WeatherData struct {
 	} `json:"hourly"`
 }
 
-// return True if weather is good
-// TODO: format time argument based on time format sent from client
-func IsWeatherGood(time string) (bool, error) {
+// return dynamic weight factor of paths based on weather condition
+// good weather = 1, bad weather = 2
+func IsWeatherGood(time string) (int8, error) {
 	u, err := url.Parse("https://api.open-meteo.com/v1/forecast")
 	if err != nil {
 		log.Fatalln(err)
@@ -59,7 +59,7 @@ func IsWeatherGood(time string) (bool, error) {
 
 	if index == -1 {
 		fmt.Println("time not found")
-		return false, nil
+		return 2, nil
 	}
 
 	//No rain?
@@ -69,9 +69,9 @@ func IsWeatherGood(time string) (bool, error) {
 	temperature := data.Hourly.Temperature2m[index] < 0
 
 	if rain || temperature {
-		return false, nil
+		return 2, nil
 	} else {
-		return true, nil
+		return 1, nil
 
 	}
 }
