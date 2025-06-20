@@ -19,7 +19,7 @@ type WeatherData struct {
 
 // return dynamic weight factor of paths based on weather condition
 // good weather = 1, bad weather = 2
-func IsWeatherGood(time string) (int8, error) {
+func IsWeatherGood(time string) (uint32, error) {
 	u, err := url.Parse("https://api.open-meteo.com/v1/forecast")
 	if err != nil {
 		log.Fatalln(err)

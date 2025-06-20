@@ -37,6 +37,17 @@ type NFastestRoutingResponse struct {
 	Duration    float64 `json:"duration"`
 }
 
+type RoutingPointBuilding struct {
+	Lon   float64 `json:"lon"`
+	Lat   float64 `json:"lat"`
+	Short string  `json:"short"`
+}
+
+type Coordinate struct {
+	Lon float64 `json:"lon"`
+	Lat float64 `json:"lat"`
+}
+
 var BvgStart string
 var BvgEnd string
 
@@ -98,7 +109,7 @@ func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse
 		BvgEnd:      BvgEnd,
 		BvgJourneys: parseBvgJourneyToString(data),
 		//TODO index 1-10
-		//WeatherIndex: preprocessWeather(&data.Timestamp),
+		WeatherIndex: preprocessWeather(&data.Timestamp),
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -151,7 +162,7 @@ func parseBvgJourneyToString(data *RoutingRequest) string {
 }
 
 // TODO change
-func preprocessWeather(timestamp *timestamppb.Timestamp) bool {
-	flag, _ := weather.IsWeatherGood(timestamp.String())
-	return flag
+func preprocessWeather(timestamp *timestamppb.Timestamp) uint32 {
+	value, _ := weather.IsWeatherGood(timestamp.String())
+	return value
 }
