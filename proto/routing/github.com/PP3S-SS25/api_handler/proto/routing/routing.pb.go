@@ -385,7 +385,7 @@ type RoutingRequest struct {
 	BvgEnd    string                 `protobuf:"bytes,5,opt,name=bvgEnd,proto3" json:"bvgEnd,omitempty"`
 	// String in JSON format of BVG journeys from start to end (or nearby stations)
 	BvgJourneys   string `protobuf:"bytes,6,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
-	WeatherIndex  uint32 `protobuf:"varint,7,opt,name=weatherIndex,proto3" json:"weatherIndex,omitempty"`
+	WeatherIndex  int32  `protobuf:"varint,7,opt,name=weatherIndex,proto3" json:"weatherIndex,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -462,7 +462,7 @@ func (x *RoutingRequest) GetBvgJourneys() string {
 	return ""
 }
 
-func (x *RoutingRequest) GetWeatherIndex() uint32 {
+func (x *RoutingRequest) GetWeatherIndex() int32 {
 	if x != nil {
 		return x.WeatherIndex
 	}
@@ -761,7 +761,7 @@ const file_routing_proto_rawDesc = "" +
 	"\bbvgStart\x18\x04 \x01(\tR\bbvgStart\x12\x16\n" +
 	"\x06bvgEnd\x18\x05 \x01(\tR\x06bvgEnd\x12 \n" +
 	"\vbvgJourneys\x18\x06 \x01(\tR\vbvgJourneys\x12\"\n" +
-	"\fweatherIndex\x18\a \x01(\rR\fweatherIndex\"\xa7\x01\n" +
+	"\fweatherIndex\x18\a \x01(\x05R\fweatherIndex\"\xa7\x01\n" +
 	"\x0fRoutingResponse\x12D\n" +
 	"\x0fpedestrianRoute\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x0fpedestrianRoute\x12N\n" +
 	"\x14publicTransportRoute\x18\x02 \x01(\v2\x1a.de.where_to_go.grpc.RouteR\x14publicTransportRoute\"M\n" +

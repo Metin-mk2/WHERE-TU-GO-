@@ -28,8 +28,8 @@ type RoutingRequest struct {
 	End       RoutingPointBuilding  `json:"end"`
 	Timestamp timestamppb.Timestamp `json:"timestamp"`
 	//string with following scheme: departure,arrival,departure,arrival
-	BvgJourneys string `json:"bvgJourneys"`
-	GoodWeather bool   `json:"goodWeather"`
+	BvgJourneys    string `json:"bvgJourneys"`
+	WeatherPenalty int32  `json:"weatherPenalty"`
 }
 type NFastestRoutingResponse struct {
 	Paths       []Path  `json:"coordinates"`
@@ -78,6 +78,8 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
 
 	forwardRoutingToDB(&data)
+
+	//TODO
 }
 
 func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse {
@@ -162,7 +164,7 @@ func parseBvgJourneyToString(data *RoutingRequest) string {
 }
 
 // TODO change
-func preprocessWeather(timestamp *timestamppb.Timestamp) uint32 {
+func preprocessWeather(timestamp *timestamppb.Timestamp) int32 {
 	value, _ := weather.IsWeatherGood(timestamp.String())
 	return value
 }
