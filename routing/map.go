@@ -14,17 +14,25 @@ import (
 )
 
 type BuidlingScheme []struct {
-	ID     string `json:"id"`
-	Adress struct {
-		Street   string `json:"street"`
-		Number   int    `json:"number"`
-		Postcode int    `json:"postcode"`
-	} `json:"adress"`
-	Coordinates struct {
-		Lon float64 `json:"lon"`
-		Lat float64 `json:"lat"`
-	} `json:"coordinates"`
-	Short string `json:"short"`
+	Building
+}
+
+type Building struct {
+	ID          string `json:"id"`
+	Adress      `json:"adress"`
+	Coordinates `json:"coordinates"`
+	Short       string `json:"short"`
+}
+
+type Adress struct {
+	Street   string `json:"street"`
+	Number   int    `json:"number"`
+	Postcode int    `json:"postcode"`
+}
+
+type Coordinates struct {
+	Lon float64 `json:"lon"`
+	Lat float64 `json:"lat"`
 }
 
 func GetBuildings(w http.ResponseWriter, r *http.Request) {
@@ -35,45 +43,69 @@ func GetBuildings(w http.ResponseWriter, r *http.Request) {
 	}
 
 	log.Println("GET erkannt")
-	//Decode JSON
-	var buildings BuidlingScheme = []struct {
-		ID     string `json:"id"`
-		Adress struct {
-			Street   string `json:"street"`
-			Number   int    `json:"number"`
-			Postcode int    `json:"postcode"`
-		} `json:"adress"`
-		Coordinates struct {
-			Lon float64 `json:"lon"`
-			Lat float64 `json:"lat"`
-		} `json:"coordinates"`
-		Short string `json:"short"`
-	}{
-		{
-			ID: "TUB-MAIN",
-			Adress: struct {
-				Street   string `json:"street"`
-				Number   int    `json:"number"`
-				Postcode int    `json:"postcode"`
-			}{
-				Street:   "Straße des 17. Juni",
-				Number:   135,
-				Postcode: 10623,
-			},
-			Coordinates: struct {
-				Lon float64 `json:"lon"`
-				Lat float64 `json:"lat"`
-			}{
-				Lon: 13.3262,
-				Lat: 52.5125,
-			},
-			Short: "Hauptgebäude",
-		},
-	}
 
+	//Request buildings from DB service
+	//buildings := forwardGetBuildingsToDB().Buildings
+
+	buildings := DummyData()
+
+	//Format struct to JSON
 	output, _ := json.MarshalIndent(buildings, "", "  ")
 	w.Write(output)
-	fmt.Println(string(output))
+
+	fmt.Println("JSON Response GetBuildings: ", string(output))
+}
+
+func DummyData() BuidlingScheme {
+	var buildings BuidlingScheme = []struct {
+		Building
+	}{
+		{
+			Building{
+				ID: "TU",
+				Adress: struct {
+					Street   string `json:"street"`
+					Number   int    `json:"number"`
+					Postcode int    `json:"postcode"`
+				}{
+					Street:   "Straße des 17. Juni",
+					Number:   135,
+					Postcode: 10623,
+				},
+				Coordinates: struct {
+					Lon float64 `json:"lon"`
+					Lat float64 `json:"lat"`
+				}{
+					Lon: 13.3262,
+					Lat: 52.5125,
+				},
+				Short: "Hauptgebäude",
+			},
+		},
+		{
+			Building{
+				ID: "EN_ID",
+				Adress: struct {
+					Street   string `json:"street"`
+					Number   int    `json:"number"`
+					Postcode int    `json:"postcode"`
+				}{
+					Street:   "Straße des 17. Juni",
+					Number:   135,
+					Postcode: 10623,
+				},
+				Coordinates: struct {
+					Lon float64 `json:"lon"`
+					Lat float64 `json:"lat"`
+				}{
+					Lon: 13.3262,
+					Lat: 52.5125,
+				},
+				Short: "Elektrotechnik Neubau",
+			},
+		},
+	}
+	return buildings
 }
 
 func forwardGetBuildingsToDB() *routingpb.AllBuildingsResponse {
