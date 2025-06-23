@@ -26,169 +26,172 @@ const (
 type Building int32
 
 const (
-	Building_AF    Building = 0
-	Building_AH    Building = 1
-	Building_AM    Building = 2
-	Building_B     Building = 3
-	Building_BA    Building = 4
-	Building_BEL   Building = 5
-	Building_BHA   Building = 6
-	Building_BHN   Building = 7
-	Building_BIB   Building = 8
-	Building_C     Building = 9
-	Building_E     Building = 10
-	Building_EB    Building = 11
-	Building_EMH   Building = 12
-	Building_EN    Building = 13
-	Building_ER    Building = 14
-	Building_EW    Building = 15
-	Building_F     Building = 16
-	Building_FH    Building = 17
-	Building_H     Building = 18
-	Building_HBS   Building = 19
-	Building_HE    Building = 20
-	Building_HF    Building = 21
-	Building_HFTTA Building = 22
-	Building_HL    Building = 23
-	Building_IMoS  Building = 24
-	Building_K     Building = 25
-	Building_KF    Building = 26
-	Building_KT    Building = 27
-	Building_KWT   Building = 28
-	Building_L     Building = 29
-	Building_M     Building = 30
-	Building_MA    Building = 31
-	Building_MAR   Building = 32
-	Building_MATH  Building = 33
-	Building_MS    Building = 34
-	Building_PC    Building = 35
-	Building_RKF   Building = 36
-	Building_SERH  Building = 37
-	Building_SG    Building = 38
-	Building_SPW   Building = 39
-	Building_TA    Building = 40
-	Building_TAP   Building = 41
-	Building_TC    Building = 42
-	Building_TEL   Building = 43
-	Building_TEM   Building = 44
-	Building_TIB   Building = 45
-	Building_TK    Building = 46
-	Building_V     Building = 47
-	Building_VWS   Building = 48
-	Building_W     Building = 49
-	Building_WG    Building = 50
-	Building_Z     Building = 51
+	Building_BUILDING_UNIMPLEMENTED Building = 0
+	Building_BUILDING_AF            Building = 1
+	Building_BUILDING_AH            Building = 2
+	Building_BUILDING_AM            Building = 3
+	Building_BUILDING_B             Building = 4
+	Building_BUILDING_BA            Building = 5
+	Building_BUILDING_BEL           Building = 6
+	Building_BUILDING_BHA           Building = 7
+	Building_BUILDING_BHN           Building = 8
+	Building_BUILDING_BIB           Building = 9
+	Building_BUILDING_C             Building = 10
+	Building_BUILDING_E             Building = 11
+	Building_BUILDING_EB            Building = 12
+	Building_BUILDING_EMH           Building = 13
+	Building_BUILDING_EN            Building = 14
+	Building_BUILDING_ER            Building = 15
+	Building_BUILDING_EW            Building = 16
+	Building_BUILDING_F             Building = 17
+	Building_BUILDING_FH            Building = 18
+	Building_BUILDING_H             Building = 19
+	Building_BUILDING_HBS           Building = 20
+	Building_BUILDING_HE            Building = 21
+	Building_BUILDING_HF            Building = 22
+	Building_BUILDING_HFTTA         Building = 23
+	Building_BUILDING_HL            Building = 24
+	Building_BUILDING_IMoS          Building = 25
+	Building_BUILDING_K             Building = 26
+	Building_BUILDING_KF            Building = 27
+	Building_BUILDING_KT            Building = 28
+	Building_BUILDING_KWT           Building = 29
+	Building_BUILDING_L             Building = 30
+	Building_BUILDING_M             Building = 31
+	Building_BUILDING_MA            Building = 32
+	Building_BUILDING_MAR           Building = 33
+	Building_BUILDING_MATH          Building = 34
+	Building_BUILDING_MS            Building = 35
+	Building_BUILDING_PC            Building = 36
+	Building_BUILDING_RKF           Building = 37
+	Building_BUILDING_SERH          Building = 38
+	Building_BUILDING_SG            Building = 39
+	Building_BUILDING_SPW           Building = 40
+	Building_BUILDING_TA            Building = 41
+	Building_BUILDING_TAP           Building = 42
+	Building_BUILDING_TC            Building = 43
+	Building_BUILDING_TEL           Building = 44
+	Building_BUILDING_TEM           Building = 45
+	Building_BUILDING_TIB           Building = 46
+	Building_BUILDING_TK            Building = 47
+	Building_BUILDING_V             Building = 48
+	Building_BUILDING_VWS           Building = 49
+	Building_BUILDING_W             Building = 50
+	Building_BUILDING_WG            Building = 51
+	Building_BUILDING_Z             Building = 52
 )
 
 // Enum value maps for Building.
 var (
 	Building_name = map[int32]string{
-		0:  "AF",
-		1:  "AH",
-		2:  "AM",
-		3:  "B",
-		4:  "BA",
-		5:  "BEL",
-		6:  "BHA",
-		7:  "BHN",
-		8:  "BIB",
-		9:  "C",
-		10: "E",
-		11: "EB",
-		12: "EMH",
-		13: "EN",
-		14: "ER",
-		15: "EW",
-		16: "F",
-		17: "FH",
-		18: "H",
-		19: "HBS",
-		20: "HE",
-		21: "HF",
-		22: "HFTTA",
-		23: "HL",
-		24: "IMoS",
-		25: "K",
-		26: "KF",
-		27: "KT",
-		28: "KWT",
-		29: "L",
-		30: "M",
-		31: "MA",
-		32: "MAR",
-		33: "MATH",
-		34: "MS",
-		35: "PC",
-		36: "RKF",
-		37: "SERH",
-		38: "SG",
-		39: "SPW",
-		40: "TA",
-		41: "TAP",
-		42: "TC",
-		43: "TEL",
-		44: "TEM",
-		45: "TIB",
-		46: "TK",
-		47: "V",
-		48: "VWS",
-		49: "W",
-		50: "WG",
-		51: "Z",
+		0:  "BUILDING_UNIMPLEMENTED",
+		1:  "BUILDING_AF",
+		2:  "BUILDING_AH",
+		3:  "BUILDING_AM",
+		4:  "BUILDING_B",
+		5:  "BUILDING_BA",
+		6:  "BUILDING_BEL",
+		7:  "BUILDING_BHA",
+		8:  "BUILDING_BHN",
+		9:  "BUILDING_BIB",
+		10: "BUILDING_C",
+		11: "BUILDING_E",
+		12: "BUILDING_EB",
+		13: "BUILDING_EMH",
+		14: "BUILDING_EN",
+		15: "BUILDING_ER",
+		16: "BUILDING_EW",
+		17: "BUILDING_F",
+		18: "BUILDING_FH",
+		19: "BUILDING_H",
+		20: "BUILDING_HBS",
+		21: "BUILDING_HE",
+		22: "BUILDING_HF",
+		23: "BUILDING_HFTTA",
+		24: "BUILDING_HL",
+		25: "BUILDING_IMoS",
+		26: "BUILDING_K",
+		27: "BUILDING_KF",
+		28: "BUILDING_KT",
+		29: "BUILDING_KWT",
+		30: "BUILDING_L",
+		31: "BUILDING_M",
+		32: "BUILDING_MA",
+		33: "BUILDING_MAR",
+		34: "BUILDING_MATH",
+		35: "BUILDING_MS",
+		36: "BUILDING_PC",
+		37: "BUILDING_RKF",
+		38: "BUILDING_SERH",
+		39: "BUILDING_SG",
+		40: "BUILDING_SPW",
+		41: "BUILDING_TA",
+		42: "BUILDING_TAP",
+		43: "BUILDING_TC",
+		44: "BUILDING_TEL",
+		45: "BUILDING_TEM",
+		46: "BUILDING_TIB",
+		47: "BUILDING_TK",
+		48: "BUILDING_V",
+		49: "BUILDING_VWS",
+		50: "BUILDING_W",
+		51: "BUILDING_WG",
+		52: "BUILDING_Z",
 	}
 	Building_value = map[string]int32{
-		"AF":    0,
-		"AH":    1,
-		"AM":    2,
-		"B":     3,
-		"BA":    4,
-		"BEL":   5,
-		"BHA":   6,
-		"BHN":   7,
-		"BIB":   8,
-		"C":     9,
-		"E":     10,
-		"EB":    11,
-		"EMH":   12,
-		"EN":    13,
-		"ER":    14,
-		"EW":    15,
-		"F":     16,
-		"FH":    17,
-		"H":     18,
-		"HBS":   19,
-		"HE":    20,
-		"HF":    21,
-		"HFTTA": 22,
-		"HL":    23,
-		"IMoS":  24,
-		"K":     25,
-		"KF":    26,
-		"KT":    27,
-		"KWT":   28,
-		"L":     29,
-		"M":     30,
-		"MA":    31,
-		"MAR":   32,
-		"MATH":  33,
-		"MS":    34,
-		"PC":    35,
-		"RKF":   36,
-		"SERH":  37,
-		"SG":    38,
-		"SPW":   39,
-		"TA":    40,
-		"TAP":   41,
-		"TC":    42,
-		"TEL":   43,
-		"TEM":   44,
-		"TIB":   45,
-		"TK":    46,
-		"V":     47,
-		"VWS":   48,
-		"W":     49,
-		"WG":    50,
-		"Z":     51,
+		"BUILDING_UNIMPLEMENTED": 0,
+		"BUILDING_AF":            1,
+		"BUILDING_AH":            2,
+		"BUILDING_AM":            3,
+		"BUILDING_B":             4,
+		"BUILDING_BA":            5,
+		"BUILDING_BEL":           6,
+		"BUILDING_BHA":           7,
+		"BUILDING_BHN":           8,
+		"BUILDING_BIB":           9,
+		"BUILDING_C":             10,
+		"BUILDING_E":             11,
+		"BUILDING_EB":            12,
+		"BUILDING_EMH":           13,
+		"BUILDING_EN":            14,
+		"BUILDING_ER":            15,
+		"BUILDING_EW":            16,
+		"BUILDING_F":             17,
+		"BUILDING_FH":            18,
+		"BUILDING_H":             19,
+		"BUILDING_HBS":           20,
+		"BUILDING_HE":            21,
+		"BUILDING_HF":            22,
+		"BUILDING_HFTTA":         23,
+		"BUILDING_HL":            24,
+		"BUILDING_IMoS":          25,
+		"BUILDING_K":             26,
+		"BUILDING_KF":            27,
+		"BUILDING_KT":            28,
+		"BUILDING_KWT":           29,
+		"BUILDING_L":             30,
+		"BUILDING_M":             31,
+		"BUILDING_MA":            32,
+		"BUILDING_MAR":           33,
+		"BUILDING_MATH":          34,
+		"BUILDING_MS":            35,
+		"BUILDING_PC":            36,
+		"BUILDING_RKF":           37,
+		"BUILDING_SERH":          38,
+		"BUILDING_SG":            39,
+		"BUILDING_SPW":           40,
+		"BUILDING_TA":            41,
+		"BUILDING_TAP":           42,
+		"BUILDING_TC":            43,
+		"BUILDING_TEL":           44,
+		"BUILDING_TEM":           45,
+		"BUILDING_TIB":           46,
+		"BUILDING_TK":            47,
+		"BUILDING_V":             48,
+		"BUILDING_VWS":           49,
+		"BUILDING_W":             50,
+		"BUILDING_WG":            51,
+		"BUILDING_Z":             52,
 	}
 )
 
@@ -221,8 +224,8 @@ func (Building) EnumDescriptor() ([]byte, []int) {
 
 type Coordinate struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Lon           float64                `protobuf:"fixed64,1,opt,name=lon,proto3" json:"lon,omitempty"`
-	Lat           float64                `protobuf:"fixed64,2,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lon           string                 `protobuf:"bytes,1,opt,name=lon,proto3" json:"lon,omitempty"`
+	Lat           string                 `protobuf:"bytes,2,opt,name=lat,proto3" json:"lat,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -257,24 +260,24 @@ func (*Coordinate) Descriptor() ([]byte, []int) {
 	return file_routing_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Coordinate) GetLon() float64 {
+func (x *Coordinate) GetLon() string {
 	if x != nil {
 		return x.Lon
 	}
-	return 0
+	return ""
 }
 
-func (x *Coordinate) GetLat() float64 {
+func (x *Coordinate) GetLat() string {
 	if x != nil {
 		return x.Lat
 	}
-	return 0
+	return ""
 }
 
 type Path struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// coordinates in json are a 2D Array, e.g. [[13.32636,52.51481],[13.32637,52.51476]]
-	Coordinate    []*Coordinate `protobuf:"bytes,4,rep,name=coordinate,proto3" json:"coordinate,omitempty"`
+	Coordinates   []*Coordinate `protobuf:"bytes,4,rep,name=coordinates,proto3" json:"coordinates,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -309,16 +312,16 @@ func (*Path) Descriptor() ([]byte, []int) {
 	return file_routing_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *Path) GetCoordinate() []*Coordinate {
+func (x *Path) GetCoordinates() []*Coordinate {
 	if x != nil {
-		return x.Coordinate
+		return x.Coordinates
 	}
 	return nil
 }
 
 type Route struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	PathSegments  []*Path                `protobuf:"bytes,1,rep,name=path_segments,json=pathSegments,proto3" json:"path_segments,omitempty"` //Route = stream of paths
+	PathSegments  *Path                  `protobuf:"bytes,1,opt,name=path_segments,json=pathSegments,proto3" json:"path_segments,omitempty"`
 	TotalLength   float64                `protobuf:"fixed64,2,opt,name=total_length,json=totalLength,proto3" json:"total_length,omitempty"`
 	Duration      float64                `protobuf:"fixed64,3,opt,name=duration,proto3" json:"duration,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -355,7 +358,7 @@ func (*Route) Descriptor() ([]byte, []int) {
 	return file_routing_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *Route) GetPathSegments() []*Path {
+func (x *Route) GetPathSegments() *Path {
 	if x != nil {
 		return x.PathSegments
 	}
@@ -384,10 +387,10 @@ type RoutingRequest struct {
 	BvgStart  string                 `protobuf:"bytes,4,opt,name=bvgStart,proto3" json:"bvgStart,omitempty"`
 	BvgEnd    string                 `protobuf:"bytes,5,opt,name=bvgEnd,proto3" json:"bvgEnd,omitempty"`
 	// String in JSON format of BVG journeys from start to end (or nearby stations)
-	BvgJourneys   string `protobuf:"bytes,6,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
-	WeatherIndex  int32  `protobuf:"varint,7,opt,name=weatherIndex,proto3" json:"weatherIndex,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	BvgJourneys    string `protobuf:"bytes,6,opt,name=bvgJourneys,proto3" json:"bvgJourneys,omitempty"`
+	WeatherPenalty int32  `protobuf:"varint,7,opt,name=weatherPenalty,proto3" json:"weatherPenalty,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *RoutingRequest) Reset() {
@@ -424,14 +427,14 @@ func (x *RoutingRequest) GetStart() Building {
 	if x != nil {
 		return x.Start
 	}
-	return Building_AF
+	return Building_BUILDING_UNIMPLEMENTED
 }
 
 func (x *RoutingRequest) GetEnd() Building {
 	if x != nil {
 		return x.End
 	}
-	return Building_AF
+	return Building_BUILDING_UNIMPLEMENTED
 }
 
 func (x *RoutingRequest) GetTimestamp() *timestamppb.Timestamp {
@@ -462,9 +465,9 @@ func (x *RoutingRequest) GetBvgJourneys() string {
 	return ""
 }
 
-func (x *RoutingRequest) GetWeatherIndex() int32 {
+func (x *RoutingRequest) GetWeatherPenalty() int32 {
 	if x != nil {
-		return x.WeatherIndex
+		return x.WeatherPenalty
 	}
 	return 0
 }
@@ -636,8 +639,7 @@ func (x *BuildingScheme) GetShort() string {
 type Address struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Street        string                 `protobuf:"bytes,1,opt,name=street,proto3" json:"street,omitempty"`
-	Number        uint32                 `protobuf:"varint,2,opt,name=number,proto3" json:"number,omitempty"`
-	Postcode      string                 `protobuf:"bytes,3,opt,name=postcode,proto3" json:"postcode,omitempty"`
+	Postcode      string                 `protobuf:"bytes,2,opt,name=postcode,proto3" json:"postcode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -677,13 +679,6 @@ func (x *Address) GetStreet() string {
 		return x.Street
 	}
 	return ""
-}
-
-func (x *Address) GetNumber() uint32 {
-	if x != nil {
-		return x.Number
-	}
-	return 0
 }
 
 func (x *Address) GetPostcode() string {
@@ -744,24 +739,22 @@ const file_routing_proto_rawDesc = "" +
 	"\rrouting.proto\x12\x13de.where_to_go.grpc\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"0\n" +
 	"\n" +
 	"Coordinate\x12\x10\n" +
-	"\x03lon\x18\x01 \x01(\x01R\x03lon\x12\x10\n" +
-	"\x03lat\x18\x02 \x01(\x01R\x03lat\"G\n" +
-	"\x04Path\x12?\n" +
-	"\n" +
-	"coordinate\x18\x04 \x03(\v2\x1f.de.where_to_go.grpc.CoordinateR\n" +
-	"coordinate\"\x86\x01\n" +
+	"\x03lon\x18\x01 \x01(\tR\x03lon\x12\x10\n" +
+	"\x03lat\x18\x02 \x01(\tR\x03lat\"I\n" +
+	"\x04Path\x12A\n" +
+	"\vcoordinates\x18\x04 \x03(\v2\x1f.de.where_to_go.grpc.CoordinateR\vcoordinates\"\x86\x01\n" +
 	"\x05Route\x12>\n" +
-	"\rpath_segments\x18\x01 \x03(\v2\x19.de.where_to_go.grpc.PathR\fpathSegments\x12!\n" +
+	"\rpath_segments\x18\x01 \x01(\v2\x19.de.where_to_go.grpc.PathR\fpathSegments\x12!\n" +
 	"\ftotal_length\x18\x02 \x01(\x01R\vtotalLength\x12\x1a\n" +
-	"\bduration\x18\x03 \x01(\x01R\bduration\"\xaa\x02\n" +
+	"\bduration\x18\x03 \x01(\x01R\bduration\"\xae\x02\n" +
 	"\x0eRoutingRequest\x123\n" +
 	"\x05start\x18\x01 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x05start\x12/\n" +
 	"\x03end\x18\x02 \x01(\x0e2\x1d.de.where_to_go.grpc.BuildingR\x03end\x128\n" +
 	"\ttimestamp\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12\x1a\n" +
 	"\bbvgStart\x18\x04 \x01(\tR\bbvgStart\x12\x16\n" +
 	"\x06bvgEnd\x18\x05 \x01(\tR\x06bvgEnd\x12 \n" +
-	"\vbvgJourneys\x18\x06 \x01(\tR\vbvgJourneys\x12\"\n" +
-	"\fweatherIndex\x18\a \x01(\x05R\fweatherIndex\"\xa7\x01\n" +
+	"\vbvgJourneys\x18\x06 \x01(\tR\vbvgJourneys\x12&\n" +
+	"\x0eweatherPenalty\x18\a \x01(\x05R\x0eweatherPenalty\"\xa7\x01\n" +
 	"\x0fRoutingResponse\x12D\n" +
 	"\x0fpedestrianRoute\x18\x01 \x03(\v2\x1a.de.where_to_go.grpc.RouteR\x0fpedestrianRoute\x12N\n" +
 	"\x14publicTransportRoute\x18\x02 \x01(\v2\x1a.de.where_to_go.grpc.RouteR\x14publicTransportRoute\"M\n" +
@@ -771,69 +764,80 @@ const file_routing_proto_rawDesc = "" +
 	"\x02ID\x18\x01 \x01(\tR\x02ID\x126\n" +
 	"\aaddress\x18\x02 \x01(\v2\x1c.de.where_to_go.grpc.AddressR\aaddress\x12A\n" +
 	"\vcoordinates\x18\x03 \x01(\v2\x1f.de.where_to_go.grpc.CoordinateR\vcoordinates\x12\x14\n" +
-	"\x05short\x18\x04 \x01(\tR\x05short\"U\n" +
+	"\x05short\x18\x04 \x01(\tR\x05short\"=\n" +
 	"\aAddress\x12\x16\n" +
-	"\x06street\x18\x01 \x01(\tR\x06street\x12\x16\n" +
-	"\x06number\x18\x02 \x01(\rR\x06number\x12\x1a\n" +
-	"\bpostcode\x18\x03 \x01(\tR\bpostcode\"Y\n" +
+	"\x06street\x18\x01 \x01(\tR\x06street\x12\x1a\n" +
+	"\bpostcode\x18\x02 \x01(\tR\bpostcode\"Y\n" +
 	"\x14allBuildingsResponse\x12A\n" +
-	"\tbuildings\x18\x01 \x03(\v2#.de.where_to_go.grpc.BuildingSchemeR\tbuildings*\xb7\x03\n" +
-	"\bBuilding\x12\x06\n" +
-	"\x02AF\x10\x00\x12\x06\n" +
-	"\x02AH\x10\x01\x12\x06\n" +
-	"\x02AM\x10\x02\x12\x05\n" +
-	"\x01B\x10\x03\x12\x06\n" +
-	"\x02BA\x10\x04\x12\a\n" +
-	"\x03BEL\x10\x05\x12\a\n" +
-	"\x03BHA\x10\x06\x12\a\n" +
-	"\x03BHN\x10\a\x12\a\n" +
-	"\x03BIB\x10\b\x12\x05\n" +
-	"\x01C\x10\t\x12\x05\n" +
-	"\x01E\x10\n" +
-	"\x12\x06\n" +
-	"\x02EB\x10\v\x12\a\n" +
-	"\x03EMH\x10\f\x12\x06\n" +
-	"\x02EN\x10\r\x12\x06\n" +
-	"\x02ER\x10\x0e\x12\x06\n" +
-	"\x02EW\x10\x0f\x12\x05\n" +
-	"\x01F\x10\x10\x12\x06\n" +
-	"\x02FH\x10\x11\x12\x05\n" +
-	"\x01H\x10\x12\x12\a\n" +
-	"\x03HBS\x10\x13\x12\x06\n" +
-	"\x02HE\x10\x14\x12\x06\n" +
-	"\x02HF\x10\x15\x12\t\n" +
-	"\x05HFTTA\x10\x16\x12\x06\n" +
-	"\x02HL\x10\x17\x12\b\n" +
-	"\x04IMoS\x10\x18\x12\x05\n" +
-	"\x01K\x10\x19\x12\x06\n" +
-	"\x02KF\x10\x1a\x12\x06\n" +
-	"\x02KT\x10\x1b\x12\a\n" +
-	"\x03KWT\x10\x1c\x12\x05\n" +
-	"\x01L\x10\x1d\x12\x05\n" +
-	"\x01M\x10\x1e\x12\x06\n" +
-	"\x02MA\x10\x1f\x12\a\n" +
-	"\x03MAR\x10 \x12\b\n" +
-	"\x04MATH\x10!\x12\x06\n" +
-	"\x02MS\x10\"\x12\x06\n" +
-	"\x02PC\x10#\x12\a\n" +
-	"\x03RKF\x10$\x12\b\n" +
-	"\x04SERH\x10%\x12\x06\n" +
-	"\x02SG\x10&\x12\a\n" +
-	"\x03SPW\x10'\x12\x06\n" +
-	"\x02TA\x10(\x12\a\n" +
-	"\x03TAP\x10)\x12\x06\n" +
-	"\x02TC\x10*\x12\a\n" +
-	"\x03TEL\x10+\x12\a\n" +
-	"\x03TEM\x10,\x12\a\n" +
-	"\x03TIB\x10-\x12\x06\n" +
-	"\x02TK\x10.\x12\x05\n" +
-	"\x01V\x10/\x12\a\n" +
-	"\x03VWS\x100\x12\x05\n" +
-	"\x01W\x101\x12\x06\n" +
-	"\x02WG\x102\x12\x05\n" +
-	"\x01Z\x1032\xac\x02\n" +
-	"\x0eRoutingService\x12W\n" +
-	"\x14FastestRouteDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a\x1a.de.where_to_go.grpc.Route\x12k\n" +
+	"\tbuildings\x18\x01 \x03(\v2#.de.where_to_go.grpc.BuildingSchemeR\tbuildings*\xa7\a\n" +
+	"\bBuilding\x12\x1a\n" +
+	"\x16BUILDING_UNIMPLEMENTED\x10\x00\x12\x0f\n" +
+	"\vBUILDING_AF\x10\x01\x12\x0f\n" +
+	"\vBUILDING_AH\x10\x02\x12\x0f\n" +
+	"\vBUILDING_AM\x10\x03\x12\x0e\n" +
+	"\n" +
+	"BUILDING_B\x10\x04\x12\x0f\n" +
+	"\vBUILDING_BA\x10\x05\x12\x10\n" +
+	"\fBUILDING_BEL\x10\x06\x12\x10\n" +
+	"\fBUILDING_BHA\x10\a\x12\x10\n" +
+	"\fBUILDING_BHN\x10\b\x12\x10\n" +
+	"\fBUILDING_BIB\x10\t\x12\x0e\n" +
+	"\n" +
+	"BUILDING_C\x10\n" +
+	"\x12\x0e\n" +
+	"\n" +
+	"BUILDING_E\x10\v\x12\x0f\n" +
+	"\vBUILDING_EB\x10\f\x12\x10\n" +
+	"\fBUILDING_EMH\x10\r\x12\x0f\n" +
+	"\vBUILDING_EN\x10\x0e\x12\x0f\n" +
+	"\vBUILDING_ER\x10\x0f\x12\x0f\n" +
+	"\vBUILDING_EW\x10\x10\x12\x0e\n" +
+	"\n" +
+	"BUILDING_F\x10\x11\x12\x0f\n" +
+	"\vBUILDING_FH\x10\x12\x12\x0e\n" +
+	"\n" +
+	"BUILDING_H\x10\x13\x12\x10\n" +
+	"\fBUILDING_HBS\x10\x14\x12\x0f\n" +
+	"\vBUILDING_HE\x10\x15\x12\x0f\n" +
+	"\vBUILDING_HF\x10\x16\x12\x12\n" +
+	"\x0eBUILDING_HFTTA\x10\x17\x12\x0f\n" +
+	"\vBUILDING_HL\x10\x18\x12\x11\n" +
+	"\rBUILDING_IMoS\x10\x19\x12\x0e\n" +
+	"\n" +
+	"BUILDING_K\x10\x1a\x12\x0f\n" +
+	"\vBUILDING_KF\x10\x1b\x12\x0f\n" +
+	"\vBUILDING_KT\x10\x1c\x12\x10\n" +
+	"\fBUILDING_KWT\x10\x1d\x12\x0e\n" +
+	"\n" +
+	"BUILDING_L\x10\x1e\x12\x0e\n" +
+	"\n" +
+	"BUILDING_M\x10\x1f\x12\x0f\n" +
+	"\vBUILDING_MA\x10 \x12\x10\n" +
+	"\fBUILDING_MAR\x10!\x12\x11\n" +
+	"\rBUILDING_MATH\x10\"\x12\x0f\n" +
+	"\vBUILDING_MS\x10#\x12\x0f\n" +
+	"\vBUILDING_PC\x10$\x12\x10\n" +
+	"\fBUILDING_RKF\x10%\x12\x11\n" +
+	"\rBUILDING_SERH\x10&\x12\x0f\n" +
+	"\vBUILDING_SG\x10'\x12\x10\n" +
+	"\fBUILDING_SPW\x10(\x12\x0f\n" +
+	"\vBUILDING_TA\x10)\x12\x10\n" +
+	"\fBUILDING_TAP\x10*\x12\x0f\n" +
+	"\vBUILDING_TC\x10+\x12\x10\n" +
+	"\fBUILDING_TEL\x10,\x12\x10\n" +
+	"\fBUILDING_TEM\x10-\x12\x10\n" +
+	"\fBUILDING_TIB\x10.\x12\x0f\n" +
+	"\vBUILDING_TK\x10/\x12\x0e\n" +
+	"\n" +
+	"BUILDING_V\x100\x12\x10\n" +
+	"\fBUILDING_VWS\x101\x12\x0e\n" +
+	"\n" +
+	"BUILDING_W\x102\x12\x0f\n" +
+	"\vBUILDING_WG\x103\x12\x0e\n" +
+	"\n" +
+	"BUILDING_Z\x1042\xb6\x02\n" +
+	"\x0eRoutingService\x12a\n" +
+	"\x14FastestRouteDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a$.de.where_to_go.grpc.RoutingResponse\x12k\n" +
 	"\x16nFastestRoutesDijkstra\x12#.de.where_to_go.grpc.RoutingRequest\x1a,.de.where_to_go.grpc.nFastestRoutingResponse\x12T\n" +
 	"\x0fgetAllBuildings\x12\x16.google.protobuf.Empty\x1a).de.where_to_go.grpc.allBuildingsResponseB0Z.github.com/PP3S-SS25/api_handler/proto/routingb\x06proto3"
 
@@ -866,7 +870,7 @@ var file_routing_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),           // 11: google.protobuf.Empty
 }
 var file_routing_proto_depIdxs = []int32{
-	1,  // 0: de.where_to_go.grpc.Path.coordinate:type_name -> de.where_to_go.grpc.Coordinate
+	1,  // 0: de.where_to_go.grpc.Path.coordinates:type_name -> de.where_to_go.grpc.Coordinate
 	2,  // 1: de.where_to_go.grpc.Route.path_segments:type_name -> de.where_to_go.grpc.Path
 	0,  // 2: de.where_to_go.grpc.RoutingRequest.start:type_name -> de.where_to_go.grpc.Building
 	0,  // 3: de.where_to_go.grpc.RoutingRequest.end:type_name -> de.where_to_go.grpc.Building
@@ -880,7 +884,7 @@ var file_routing_proto_depIdxs = []int32{
 	4,  // 11: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
 	4,  // 12: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:input_type -> de.where_to_go.grpc.RoutingRequest
 	11, // 13: de.where_to_go.grpc.RoutingService.getAllBuildings:input_type -> google.protobuf.Empty
-	3,  // 14: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:output_type -> de.where_to_go.grpc.Route
+	5,  // 14: de.where_to_go.grpc.RoutingService.FastestRouteDijkstra:output_type -> de.where_to_go.grpc.RoutingResponse
 	6,  // 15: de.where_to_go.grpc.RoutingService.nFastestRoutesDijkstra:output_type -> de.where_to_go.grpc.nFastestRoutingResponse
 	9,  // 16: de.where_to_go.grpc.RoutingService.getAllBuildings:output_type -> de.where_to_go.grpc.allBuildingsResponse
 	14, // [14:17] is the sub-list for method output_type

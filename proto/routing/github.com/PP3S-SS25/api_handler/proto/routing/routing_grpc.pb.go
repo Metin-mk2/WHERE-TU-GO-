@@ -29,7 +29,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RoutingServiceClient interface {
-	FastestRouteDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*Route, error)
+	FastestRouteDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*RoutingResponse, error)
 	// rpc FastestRouteASTAR (RoutingRequest) returns (FastestRoutingResponse);
 	NFastestRoutesDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*NFastestRoutingResponse, error)
 	// rpc GetBvgRouting (BvgRoutingRequest) returns (BvgRoutingResponse);
@@ -44,9 +44,9 @@ func NewRoutingServiceClient(cc grpc.ClientConnInterface) RoutingServiceClient {
 	return &routingServiceClient{cc}
 }
 
-func (c *routingServiceClient) FastestRouteDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*Route, error) {
+func (c *routingServiceClient) FastestRouteDijkstra(ctx context.Context, in *RoutingRequest, opts ...grpc.CallOption) (*RoutingResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Route)
+	out := new(RoutingResponse)
 	err := c.cc.Invoke(ctx, RoutingService_FastestRouteDijkstra_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -78,7 +78,7 @@ func (c *routingServiceClient) GetAllBuildings(ctx context.Context, in *emptypb.
 // All implementations must embed UnimplementedRoutingServiceServer
 // for forward compatibility.
 type RoutingServiceServer interface {
-	FastestRouteDijkstra(context.Context, *RoutingRequest) (*Route, error)
+	FastestRouteDijkstra(context.Context, *RoutingRequest) (*RoutingResponse, error)
 	// rpc FastestRouteASTAR (RoutingRequest) returns (FastestRoutingResponse);
 	NFastestRoutesDijkstra(context.Context, *RoutingRequest) (*NFastestRoutingResponse, error)
 	// rpc GetBvgRouting (BvgRoutingRequest) returns (BvgRoutingResponse);
@@ -93,7 +93,7 @@ type RoutingServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedRoutingServiceServer struct{}
 
-func (UnimplementedRoutingServiceServer) FastestRouteDijkstra(context.Context, *RoutingRequest) (*Route, error) {
+func (UnimplementedRoutingServiceServer) FastestRouteDijkstra(context.Context, *RoutingRequest) (*RoutingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FastestRouteDijkstra not implemented")
 }
 func (UnimplementedRoutingServiceServer) NFastestRoutesDijkstra(context.Context, *RoutingRequest) (*NFastestRoutingResponse, error) {

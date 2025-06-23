@@ -77,12 +77,11 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 	//log.Println("Builing received:", data[0].Short)
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
 
-	forwardRoutingToDB(&data)
+	res := forwardRoutingToDB(&data)
 
-	//TODO
 }
 
-func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse {
+func forwardRoutingToDB(data *RoutingRequest) *routingpb.RoutingResponse {
 
 	log.Println("preparing grpc connection...")
 
@@ -91,7 +90,7 @@ func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse
 
 	conn, err := grpc.NewClient(target, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		return &routingpb.NFastestRoutingResponse{}
+		return &routingpb.RoutingResponse{}
 	}
 	defer func(conn *grpc.ClientConn) {
 		err := conn.Close()
@@ -104,22 +103,21 @@ func forwardRoutingToDB(data *RoutingRequest) *routingpb.NFastestRoutingResponse
 	client := routingpb.NewRoutingServiceClient(conn)
 
 	req := &routingpb.RoutingRequest{
-		Start:       parseStringToBuilding(data.Start.Short),
-		End:         parseStringToBuilding(data.End.Short),
-		Timestamp:   &data.Timestamp,
-		BvgStart:    BvgStart,
-		BvgEnd:      BvgEnd,
-		BvgJourneys: parseBvgJourneyToString(data),
-		//TODO index 1-10
-		WeatherIndex: preprocessWeather(&data.Timestamp),
+		Start:          parseStringToBuilding(data.Start.Short),
+		End:            parseStringToBuilding(data.End.Short),
+		Timestamp:      &data.Timestamp,
+		BvgStart:       BvgStart,
+		BvgEnd:         BvgEnd,
+		BvgJourneys:    parseBvgJourneyToString(data),
+		WeatherPenalty: preprocessWeather(&data.Timestamp),
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	res, err := client.NFastestRoutesDijkstra(ctx, req)
+	res, err := client.FastestRouteDijkstra(ctx, req)
 	if err != nil {
 		log.Println("Error from server", err)
-		return &routingpb.NFastestRoutingResponse{}
+		return &routingpb.RoutingResponse{}
 	}
 	log.Printf("n fastest routes request successful, server response: %v", res)
 	return res
@@ -163,7 +161,6 @@ func parseBvgJourneyToString(data *RoutingRequest) string {
 	return fmt.Sprintln(departure1, arrival1, departure2, arrival2)
 }
 
-// TODO change
 func preprocessWeather(timestamp *timestamppb.Timestamp) int32 {
 	value, _ := weather.IsWeatherGood(timestamp.String())
 	return value
