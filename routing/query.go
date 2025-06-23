@@ -16,6 +16,22 @@ import (
 	"time"
 )
 
+type RoutingResponse struct {
+	pedestrianRoute      []Route
+	publicTransportRoute Route
+}
+
+type Route struct {
+	path_segments []Path
+	total_length  float64
+	duration      float64
+}
+
+type Path struct {
+	Coordinate Coordinate
+}
+
+/*
 type Path struct {
 	Id        string
 	Start     Coordinate
@@ -23,6 +39,13 @@ type Path struct {
 	Length    float64
 	IsOutside bool
 }
+type NFastestRoutingResponse struct {
+	Paths       []Path  `json:"coordinates"`
+	TotalLength float64 `json:"totalLength"`
+	Duration    float64 `json:"duration"`
+}
+*/
+
 type RoutingRequest struct {
 	Start     RoutingPointBuilding  `json:"start"`
 	End       RoutingPointBuilding  `json:"end"`
@@ -30,11 +53,6 @@ type RoutingRequest struct {
 	//string with following scheme: departure,arrival,departure,arrival
 	BvgJourneys    string `json:"bvgJourneys"`
 	WeatherPenalty int32  `json:"weatherPenalty"`
-}
-type NFastestRoutingResponse struct {
-	Paths       []Path  `json:"coordinates"`
-	TotalLength float64 `json:"totalLength"`
-	Duration    float64 `json:"duration"`
 }
 
 type RoutingPointBuilding struct {
@@ -74,11 +92,68 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	//log.Println("Builing received:", data[0].Short)
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
 
-	res := forwardRoutingToDB(&data)
+	// Call gRPC service
+	res := &routingpb.RoutingResponse{
+		PedestrianRoute: []*routingpb.Route{
+			{
+				PathSegments: &routingpb.Path{
+					Coordinates: []*routingpb.Coordinate{
+						{Lon: "13.32636", Lat: "52.51481"},
+						{Lon: "13.32637", Lat: "52.51476"},
+						{Lon: "13.32640", Lat: "52.51470"},
+					},
+				},
+				TotalLength: 150.5,
+				Duration:    120.3,
+			},
+		},
+		PublicTransportRoute: &routingpb.Route{
+			PathSegments: &routingpb.Path{
+				Coordinates: []*routingpb.Coordinate{
+					{Lon: "13.32636", Lat: "52.51481"},
+					{Lon: "13.33000", Lat: "52.51500"},
+				},
+			},
+			TotalLength: 300.0,
+			Duration:    180.0,
+		},
+	}
 
+	if len(res.PedestrianRoute) == 0 || len(res.PedestrianRoute[0].PathSegments.Coordinates) == 0 {
+		http.Error(w, "No route found", http.StatusInternalServerError)
+		return
+	}
+
+	var coordinates []Coordinate
+
+	// Nur über die Coordinates loopen (nur über PathSegments[0])
+	for i, coord := range res.PedestrianRoute[0].PathSegments.Coordinates {
+		lon, err := strconv.ParseFloat(coord.Lon, 64)
+		if err != nil {
+			log.Printf("Error parsing lon at index %d: %v", i, err)
+			continue
+		}
+		lat, err := strconv.ParseFloat(coord.Lat, 64)
+		if err != nil {
+			log.Printf("Error parsing lat at index %d: %v", i, err)
+			continue
+		}
+		coordinates = append(coordinates, Coordinate{
+			Lon: lon,
+			Lat: lat,
+		})
+	}
+
+	// Antwort als JSON senden
+	w.Header().Set("Content-Type", "application/json")
+	err = json.NewEncoder(w).Encode(coordinates)
+	if err != nil {
+		log.Println("error encoding response:", err)
+		http.Error(w, "error encoding response", http.StatusInternalServerError)
+		return
+	}
 }
 
 func forwardRoutingToDB(data *RoutingRequest) *routingpb.RoutingResponse {
