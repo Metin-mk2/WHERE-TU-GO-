@@ -16,19 +16,43 @@ import (
 	"time"
 )
 
+type Coordinate struct {
+	Lon float64 `json:"lon"`
+	Lat float64 `json:"lat"`
+}
+
+type Path struct {
+	Coordinate []Coordinate
+}
+
+type Route struct {
+	Path_segments []Path
+	Total_length  float64
+	Duration      float64
+}
+
+type RoutingRequestFromFrontend struct {
+	Start     Building              `json:"Start"`
+	End       Building              `json:"End"`
+	Timestamp timestamppb.Timestamp `json:"timestamp"`
+}
+
+type RoutingRequest struct {
+	RoutingRequestFromFrontend RoutingRequestFromFrontend `json:""`
+	//string with following scheme: departure,arrival,departure,arrival
+	BvgStart     string `json:"bvg_start"`
+	BvgEnd       string `json:"bvg_end"`
+	BvgJourneys  string `json:"bvgJourneys"`
+	WeatherIndex int32  `json:"weatherIndex"`
+}
+
 type RoutingResponse struct {
 	pedestrianRoute      []Route
 	publicTransportRoute Route
 }
 
-type Route struct {
-	path_segments []Path
-	total_length  float64
-	duration      float64
-}
-
-type Path struct {
-	Coordinate Coordinate
+type NFastestRoutingResponse struct {
+	Routes []Route
 }
 
 /*
@@ -44,16 +68,6 @@ type NFastestRoutingResponse struct {
 	TotalLength float64 `json:"totalLength"`
 	Duration    float64 `json:"duration"`
 }
-*/
-
-type RoutingRequest struct {
-	Start     RoutingPointBuilding  `json:"start"`
-	End       RoutingPointBuilding  `json:"end"`
-	Timestamp timestamppb.Timestamp `json:"timestamp"`
-	//string with following scheme: departure,arrival,departure,arrival
-	BvgJourneys    string `json:"bvgJourneys"`
-	WeatherPenalty int32  `json:"weatherPenalty"`
-}
 
 type RoutingPointBuilding struct {
 	Lon   float64 `json:"lon"`
@@ -61,10 +75,7 @@ type RoutingPointBuilding struct {
 	Short string  `json:"short"`
 }
 
-type Coordinate struct {
-	Lon float64 `json:"lon"`
-	Lat float64 `json:"lat"`
-}
+*/
 
 var BvgStart string
 var BvgEnd string
@@ -82,9 +93,9 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Println("POST erkannt")
+	log.Println("Routing POST detected")
 	//Decode JSON
-	var data RoutingRequest
+	var data RoutingRequestFromFrontend
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
 		log.Println("error decoding:", err)
@@ -94,41 +105,34 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 
 	log.Printf("Received routing request from %s to %s", data.Start.Short, data.End.Short)
 
-	// Call gRPC service
-	res := &routingpb.RoutingResponse{
-		PedestrianRoute: []*routingpb.Route{
-			{
-				PathSegments: &routingpb.Path{
-					Coordinates: []*routingpb.Coordinate{
-						{Lon: "13.32636", Lat: "52.51481"},
-						{Lon: "13.32637", Lat: "52.51476"},
-						{Lon: "13.32640", Lat: "52.51470"},
-					},
-				},
-				TotalLength: 150.5,
-				Duration:    120.3,
-			},
-		},
-		PublicTransportRoute: &routingpb.Route{
-			PathSegments: &routingpb.Path{
-				Coordinates: []*routingpb.Coordinate{
-					{Lon: "13.32636", Lat: "52.51481"},
-					{Lon: "13.33000", Lat: "52.51500"},
-				},
-			},
-			TotalLength: 300.0,
-			Duration:    180.0,
-		},
+	// Dummy Data
+	//res := dummyData()
+
+	//Backend request
+	req := RoutingRequest{
+		RoutingRequestFromFrontend: data,
+		WeatherIndex:               1,
 	}
 
+	res := forwardRoutingToDB(&req)
+	//Log request data
+	logReq, err := json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	log.Println("Received routing request from client: \n" + string(logReq))
+
+	//No route -> Error
 	if len(res.PedestrianRoute) == 0 || len(res.PedestrianRoute[0].PathSegments.Coordinates) == 0 {
 		http.Error(w, "No route found", http.StatusInternalServerError)
+		log.Println("No route found")
 		return
 	}
 
 	var coordinates []Coordinate
 
-	// Nur über die Coordinates loopen (nur über PathSegments[0])
+	//Parse db response to struct
 	for i, coord := range res.PedestrianRoute[0].PathSegments.Coordinates {
 		lon, err := strconv.ParseFloat(coord.Lon, 64)
 		if err != nil {
@@ -146,7 +150,7 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	// Antwort als JSON senden
+	//Send JSON response
 	w.Header().Set("Content-Type", "application/json")
 	err = json.NewEncoder(w).Encode(coordinates)
 	if err != nil {
@@ -154,6 +158,15 @@ func Routing(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "error encoding response", http.StatusInternalServerError)
 		return
 	}
+
+	//Log JSON Response
+	logRes, err := json.MarshalIndent(coordinates, "", "  ")
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	log.Println("Sent Route to Client: \n" + string(logRes))
+
 }
 
 func forwardRoutingToDB(data *RoutingRequest) *routingpb.RoutingResponse {
@@ -178,13 +191,13 @@ func forwardRoutingToDB(data *RoutingRequest) *routingpb.RoutingResponse {
 	client := routingpb.NewRoutingServiceClient(conn)
 
 	req := &routingpb.RoutingRequest{
-		Start:          parseStringToBuilding(data.Start.Short),
-		End:            parseStringToBuilding(data.End.Short),
-		Timestamp:      &data.Timestamp,
+		Start:          parseStringToBuilding(data.RoutingRequestFromFrontend.Start.Short),
+		End:            parseStringToBuilding(data.RoutingRequestFromFrontend.End.Short),
+		Timestamp:      &data.RoutingRequestFromFrontend.Timestamp,
 		BvgStart:       BvgStart,
 		BvgEnd:         BvgEnd,
 		BvgJourneys:    parseBvgJourneyToString(data),
-		WeatherPenalty: preprocessWeather(&data.Timestamp),
+		WeatherPenalty: preprocessWeather(&data.RoutingRequestFromFrontend.Timestamp),
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -205,20 +218,20 @@ func parseStringToBuilding(str string) routingpb.Building {
 
 func parseBvgJourneyToString(data *RoutingRequest) string {
 	//finds nearby station from start and gets the station´s id necessary for journey call
-	start := api.Location{Latitude: data.Start.Lat, Longitude: data.Start.Lon}
+	start := api.Location{Latitude: data.RoutingRequestFromFrontend.Start.Lat, Longitude: data.RoutingRequestFromFrontend.Start.Lon}
 	BvgStart = api.GetLocationNearby(start)
 	startStationId := api.GetStationIdByName(BvgStart)
 	startStationIdInt, _ := strconv.Atoi(startStationId)
 	log.Printf("start station: %s %s", BvgStart, startStationId)
 
 	//finds nearby station from end and gets the station´s id necessary for journey call
-	end := api.Location{Latitude: data.End.Lat, Longitude: data.End.Lon}
+	end := api.Location{Latitude: data.RoutingRequestFromFrontend.End.Lat, Longitude: data.RoutingRequestFromFrontend.End.Lon}
 	BvgEnd = api.GetLocationNearby(end)
 	endStationId := api.GetStationIdByName(BvgEnd)
 	endStationIdInt, _ := strconv.Atoi(endStationId)
 	log.Printf("end station: %s %s", BvgEnd, endStationId)
 
-	request := api.ClientRequest{From: startStationIdInt, To: endStationIdInt, Time: data.Timestamp.String()}
+	request := api.ClientRequest{From: startStationIdInt, To: endStationIdInt, Time: data.RoutingRequestFromFrontend.Timestamp.String()}
 	bvgApiCall := api.BvgApiCall(request)
 
 	processedJsonToResponseStruct := api.ProcessJsonToResponseStruct(bvgApiCall)
@@ -240,3 +253,74 @@ func preprocessWeather(timestamp *timestamppb.Timestamp) int32 {
 	value, _ := weather.IsWeatherGood(timestamp.String())
 	return value
 }
+
+func dummyData() routingpb.RoutingResponse {
+	data := routingpb.RoutingResponse{
+		PedestrianRoute: []*routingpb.Route{
+			{
+				PathSegments: &routingpb.Path{
+					Coordinates: []*routingpb.Coordinate{
+						{Lon: "13.32636", Lat: "52.51481"},
+						{Lon: "13.32637", Lat: "52.51476"},
+						{Lon: "13.32640", Lat: "52.51470"},
+					},
+				},
+				TotalLength: 150.5,
+				Duration:    120.3,
+			},
+		},
+		PublicTransportRoute: &routingpb.Route{
+			PathSegments: &routingpb.Path{
+				Coordinates: []*routingpb.Coordinate{
+					{Lon: "13.32636", Lat: "52.51481"},
+					{Lon: "13.33000", Lat: "52.51500"},
+				},
+			},
+			TotalLength: 300.0,
+			Duration:    180.0,
+		},
+	}
+	return data
+}
+
+/*Mock example
+curl -X POST http://localhost:8085/routing \
+-H "Content-Type: application/json" \
+-d '{
+  "Start": {
+    "id": "Hauptgebäude",
+    "adress": {
+      "street": "Straße des 17. Juni",
+      "number": 135,
+      "postcode": 10623
+    },
+    "coordinates": {
+      "lon": 13.3262,
+      "lat": 52.5125
+    },
+    "short": "H"
+  },
+  "End": {
+    "id": "Elektrotechnik Neubau",
+    "adress": {
+      "street": "Straße des 17. Juni",
+      "number": 135,
+      "postcode": 10623
+    },
+    "coordinates": {
+      "lon": 13.3262,
+      "lat": 52.5125
+    },
+    "short": "E-N"
+  },
+  "timestamp": {
+    "seconds": 1095379199,
+    "nanos": 750000000
+  }
+}'
+
+
+im oberen kann folgendes weggelassen werden:
+  "bvgJourneys": "departure1,arrival1,departure2,arrival2",
+  "goodWeather": true
+*/
